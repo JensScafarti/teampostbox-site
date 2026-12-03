@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Letis Bio-Lernseite</title>
+<style>
+  :root{--bg:#f4f8ff;--card:#ffffff;--card2:#eef3ff;--line:#dbe4f5;--ink:#1f2a44;--mute:#6a7590;--ok:#16a34a;--bad:#dc2626;--c:#6366f1;--cl:#e0e7ff}
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;max-width:720px;margin:0 auto;padding:30px 18px 70px;background:linear-gradient(180deg,#eaf1ff,#fdf6ff 60%,#fff);background-attachment:fixed;color:var(--ink);line-height:1.7;font-size:19px}
+  .g0{--c:#ec4899;--cl:#fce7f3}
+  .g1{--c:#8b5cf6;--cl:#ede9fe}
+  .g2{--c:#10b981;--cl:#d1fae5}
+  h1{font-size:28px;font-weight:800;margin:0 0 2px;cursor:pointer;background:linear-gradient(90deg,#ec4899,#8b5cf6,#10b981);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:28px;font-weight:800;margin:6px 0 14px;line-height:1.25;color:var(--c)}
+  h3{font-size:20px;font-weight:800;margin:30px 0 10px;color:var(--c)}
+  .sub{color:var(--mute);margin-bottom:22px;font-size:15px}
+  .tiles{display:grid;grid-template-columns:1fr;gap:10px}
+  .tile{background:var(--card);border:2px solid var(--cl);border-radius:16px;padding:14px 18px;cursor:pointer;display:flex;gap:14px;align-items:center;transition:.15s;box-shadow:0 2px 6px #1f2a440d}
+  .tile:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 6px 14px #1f2a441a}
+  .tile .nr{background:var(--c);color:#fff;font-weight:800;font-size:15px;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .tile.big{background:linear-gradient(90deg,#fbcfe8,#ddd6fe);border-color:#ec4899}
+  .bild{background:var(--cl);border-radius:18px;padding:22px 14px;margin:6px 0 16px;text-align:center;font-size:38px;letter-spacing:.1em;line-height:1.5}
+  .back{background:none;border:0;color:var(--mute);cursor:pointer;font-size:15px;padding:0;margin-bottom:12px;font-family:inherit}
+  .back:hover{color:var(--c)}
+  .merk{background:#fff;border:2px solid var(--c);border-radius:14px;padding:14px 18px;font-size:19px;margin:6px 0 10px;font-weight:600}
+  .merk::before{content:"💡 Merke: ";color:var(--c);font-weight:800}
+  .card{min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;background:#fff;border:2px solid var(--cl);border-radius:18px;padding:26px;cursor:pointer;user-select:none;box-shadow:0 2px 8px #1f2a440d}
+  .btn{padding:11px 20px;margin:10px 8px 0 0;border:0;border-radius:12px;background:var(--c);color:#fff;font-weight:700;cursor:pointer;font-size:16px;font-family:inherit;transition:.15s}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.red{background:#fff;color:var(--c);border:2px solid var(--c)}
+  .opt{display:block;width:100%;text-align:left;padding:13px 16px;margin:9px 0;border:2px solid var(--cl);border-radius:12px;background:#fff;cursor:pointer;font-size:17px;font-family:inherit;color:var(--ink);transition:.15s}
+  .opt:hover{border-color:var(--c)}
+  .opt.right{background:#dcfce7;border-color:var(--ok)}
+  .opt.wrong{background:#fee2e2;border-color:var(--bad)}
+  .opt.picked{background:var(--cl);color:var(--mute)}
+  small{color:var(--mute)}
+  ul,ol{padding-left:24px}
+  li{margin:8px 0}
+  li::marker{color:var(--c);font-weight:800}
+  .riddle{background:#fff;border:2px solid var(--cl);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+  .ans{display:none;background:var(--cl);border-radius:10px;padding:10px 14px;margin-top:12px;font-weight:600}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:10px 0;font-size:16px;background:#fff;border:2px solid var(--cl);border-radius:12px;overflow:hidden}
+  td,th{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+  th{background:var(--cl);color:var(--c);font-weight:800;font-size:14px}
+  b{color:var(--ink)}
+  .hero{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;border-radius:20px;padding:22px 24px;margin-bottom:16px;box-shadow:0 6px 18px #8b5cf655}
+  .hero-t{font-size:26px;font-weight:800}
+  .hero small{color:#ffffffcc}
+  .bar{height:12px;background:#ffffff55;border-radius:6px;margin:12px 0 6px;overflow:hidden}
+  .bar div{height:100%;background:#fff;border-radius:6px;transition:width .4s}
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .act{border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:.15s;color:#1f2a44}
+  .act span{font-size:30px}
+  .act:hover{transform:translateY(-3px)}
+  .act small{font-size:13px}
+  .a1{background:#fde68a}.a2{background:#bfdbfe}.a3{background:#bbf7d0}
+  .plan{background:#fff;border:2px dashed #c4b5fd;border-radius:14px;padding:12px 16px;font-size:16px;margin-bottom:6px}
+  .spick::before{content:none!important}
+  .einfach{background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:14px 18px;margin:6px 0 12px;font-size:18px}
+  .check{background:#fff;border:2px solid var(--cl);border-radius:14px;padding:8px 16px}
+  .chk{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:18px}
+  .chk:last-child{border-bottom:0}
+  .chk input{width:24px;height:24px;accent-color:var(--c);flex:none}
+  .chk.on{color:var(--mute);text-decoration:line-through}
+  .step{display:flex;gap:14px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+  .step>span{flex:none;width:38px;height:38px;border-radius:50%;color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .st1>span{background:#ec4899}.st2>span{background:#8b5cf6}.st3>span{background:#10b981}
+  .st1{border-color:#fbcfe8}.st2{border-color:#ddd6fe}.st3{border-color:#a7f3d0}
+  .step .btn{margin-top:6px;padding:8px 12px;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid .tile{flex-direction:column;align-items:flex-start;gap:8px;font-size:16px;line-height:1.35;min-height:96px}
+  .tile.done{background:var(--cl)}
+  .tile.done .nr{background:var(--ok)}
+  .back{padding:8px 12px 8px 0}
+  @media(max-width:520px){
+    .grid,.actions{grid-template-columns:1fr}
+    body{font-size:17px;line-height:1.6;padding:18px max(14px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+    h1{font-size:24px}h2{font-size:23px}
+    .hero{padding:16px 18px}.hero-t{font-size:22px}
+    .step{padding:12px;gap:10px}.step>span{width:30px;height:30px;font-size:16px}
+    .grid .tile{min-height:0}
+    .btn{width:100%;margin:8px 0 0;padding:13px}
+    th,td{display:block}th{border-bottom:0}
+  }
+  /* Nur die Startseite wird breit; Lesetexte bleiben schmal. */
+  @media(min-width:1000px){
+    body:has(.steps){max-width:1040px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .steps .step{flex-direction:column;margin:0}
+    .grid{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+<script src="header.js" defer></script>
+<h1 onclick="home()">Letis Bio-Lernseite</h1>
+<div class="sub">Klasse 10 · Evolution und Fossilien</div>
+<div id="app"></div>
+
+<script>
+// =====================================================================
+//  THEMEN – hier kann man Inhalte ändern oder ergänzen
+//  merk = Merksatz, schritte = Ablauf (wird auch fürs Reihenfolge-Spiel genutzt)
+//  extra = zusätzlicher Text, karten = [Frage,Antwort], quiz = [Frage,[Optionen],richtiger Index]
+//  raetsel = [Frage, Antwort]
+// =====================================================================
+const GRUPPEN = ["Wie entstehen Fossilien?","Beweise für die Evolution","Entwicklung des Lebens"];
+const THEMEN = [
+{nr:1,g:0,icon:"🌿",name:"Inkohlung eines Farnwedels",tool:true,
+ merk:"Inkohlung = Pflanze wird zu Kohle. Übrig bleibt ein schwarzer Kohlefilm im Gestein.",
+ schritte:["Farn stirbt im Sumpf und fällt ins Wasser","Im Wasser fehlt Sauerstoff – er verfault nicht ganz","Sand und Ton decken ihn zu","Druck und Wärme steigen, Wasser und Gase entweichen","Es bleibt ein schwarzer Kohlefilm – der Farnwedel-Abdruck"],
+ extra:`<h3>Noch wichtig</h3><ul><li>Es wird <b>immer mehr Kohlenstoff (C)</b> im Rest: Wasser, CO₂, Methan und Sauerstoff gehen weg.</li><li>Kohlestufen: <b>Torf → Braunkohle → Steinkohle → Anthrazit</b></li></ul>`,
+ karten:[["Was ist Inkohlung?","Pflanzenreste werden unter Luftabschluss, Druck und Wärme zu Kohle."],["Was bleibt vom Farnwedel?","Ein dünner schwarzer Kohlefilm im Gestein."],["Was entweicht bei der Inkohlung?","Wasser, CO₂, Methan, Sauerstoff."],["Was nimmt zu?","Der Kohlenstoffanteil."],["Reihenfolge der Kohlen?","Torf → Braunkohle → Steinkohle → Anthrazit"],["Warum verfault der Farn nicht ganz?","Im Wasser fehlt Sauerstoff (Luftabschluss)."]],
+ quiz:[["Was steigt bei der Inkohlung?",["Wassergehalt","Kohlenstoffgehalt","Sauerstoffgehalt","Sauerstoff"],1],["Was braucht man für die Inkohlung?",["Viel Sauerstoff","Luftabschluss","Trockene Hitze","Sonnenlicht"],1],["Wie sieht ein inkohlter Farn aus?",["Weißer Kalk","Schwarzer Kohlefilm","Gelber Bernstein","Rote Erde"],1],["Welche Kohle hat den meisten Kohlenstoff?",["Torf","Braunkohle","Steinkohle","Anthrazit"],3],["Was ist die richtige Reihenfolge?",["Torf–Steinkohle–Braunkohle","Torf–Braunkohle–Steinkohle","Braunkohle–Torf–Steinkohle","Steinkohle–Braunkohle–Torf"],1]],
+ raetsel:["Ich war mal grün und lebte im Sumpf. Jetzt bin ich schwarz, dünn und liege im Gestein. Was bin ich?","Ein inkohlter Farnwedel (Kohlefilm)."]},
+
+{nr:2,g:0,icon:"⚫",name:"Entstehung von Steinkohle",tool:true,
+ merk:"Steinkohle = uralte Sumpfwälder, die viele Millionen Jahre unter Druck und Wärme lagen.",
+ schritte:["Im Karbon wachsen riesige Sumpfwälder","Bäume sterben und sinken in den Sumpf – es entsteht Torf","Meer oder Flüsse überfluten und lagern Sand/Ton darauf ab","Das Land sinkt ab, Schichten werden immer dicker","Druck und Wärme pressen das Wasser raus: Braunkohle, dann Steinkohle"],
+ extra:`<h3>Noch wichtig</h3><ul><li>Das dauert <b>Millionen Jahre</b>.</li><li>Die Pflanzen haben mit <b>Photosynthese</b> CO₂ gespeichert. Beim Verbrennen wird es wieder frei.</li><li>Steinkohle ist ein <b>fossiler Brennstoff</b> – er wird nicht nachwachsen.</li></ul>`,
+ karten:[["Wann entstand viel Steinkohle?","Im Karbon (vor etwa 300–360 Mio. Jahren)."],["Was ist die Vorstufe der Kohle?","Torf."],["Warum sinken die Schichten ab?","Das Land senkt sich, neue Sedimente kommen obendrauf."],["Was macht aus Torf Kohle?","Druck und Wärme."],["Warum ist Steinkohle fossil?","Sie stammt von Lebewesen der Urzeit."],["Problem beim Verbrennen?","CO₂ wird frei → Treibhauseffekt."]],
+ quiz:[["Aus was entsteht Steinkohle?",["Tiere","Sumpfwald-Pflanzen","Gestein","Meerwasser"],1],["Wie lange dauert das?",["Jahre","Jahrhunderte","Millionen Jahre","Wochen"],2],["Welche Stufe kommt vor Steinkohle?",["Anthrazit","Braunkohle","Erdöl","Sand"],1],["Was wird beim Verbrennen frei?",["Sauerstoff","CO₂","Stickstoff","Helium"],1],["Warum ist Kohle nicht erneuerbar?",["Sie brennt nicht","Sie braucht Millionen Jahre","Sie ist teuer","Sie ist selten schwarz"],1]],
+ raetsel:["Ich bin ein Wald, der längst tot ist. Mit mir heizt man heute noch. Was bin ich?","Steinkohle."]},
+
+{nr:3,g:0,icon:"🐚",name:"Steinkern eines Ammoniten",
+ merk:"Steinkern = die Füllung INNEN. Die Schale verschwindet, der Ausguss bleibt.",
+ schritte:["Ammonit (Tintenfisch-Verwandter mit Spiralschale) stirbt und sinkt zu Boden","Weichteile verwesen","Schlamm füllt das Schneckenhaus von innen aus","Schlamm wird zu Stein","Die Kalkschale löst sich auf – der Steinkern bleibt"],
+ extra:`<h3>Noch wichtig</h3><ul><li>Ammoniten sind <b>Leitfossilien</b> (zeigen das Alter der Schicht). Sie lebten im <b>Erdmittelalter</b> und starben vor 66 Mio. Jahren aus.</li><li>Steinkern = <b>Ausguss von innen</b>. Abdruck = <b>Form von außen</b>.</li></ul>`,
+ karten:[["Was ist ein Steinkern?","Das versteinerte Sediment, das den Innenraum einer Schale ausgefüllt hat."],["Was passiert mit der Schale?","Sie löst sich meist auf."],["Was ist ein Ammonit?","Ausgestorbener Kopffüßer mit Spiralschale."],["Was ist ein Leitfossil?","Fossil, das ein bestimmtes Erdzeitalter anzeigt."],["Wann starben Ammoniten aus?","Vor ca. 66 Mio. Jahren."],["Steinkern vs. Abdruck?","Steinkern = innen gefüllt, Abdruck = Form von außen."]],
+ quiz:[["Womit füllt sich das Gehäuse?",["Wasser","Schlamm/Sediment","Luft","Sand aus Eis"],1],["Was bleibt als Steinkern?",["Die Schale","Der Ausguss des Innenraums","Das Fleisch","Nur die Spur"],1],["Was ist ein Ammonit?",["Ein Fisch","Ein Kopffüßer","Eine Pflanze","Ein Käfer"],1],["Wofür sind Ammoniten wichtig?",["Heizen","Leitfossilien","Nahrung","Medizin"],1],["Warum verschwindet die Schale?",["Sie wird gegessen","Kalk löst sich auf","Sie schmilzt","Sie fliegt weg"],1]],
+ raetsel:["Meine Schale ist weg, aber meine Füllung ist ein Stein in Spiralform. Was bin ich?","Steinkern eines Ammoniten."]},
+
+{nr:4,g:0,icon:"🦐",name:"Abdruck eines Trilobiten",
+ merk:"Abdruck = die Form von AUSSEN. Wie ein Fußabdruck im Schlamm, der zu Stein wird.",
+ schritte:["Trilobit (Gliederfüßer mit Panzer) stirbt und sinkt in den Schlamm","Schlamm bedeckt den Panzer","Schlamm wird zu Gestein","Der Panzer löst sich auf","Ein Hohlraum bleibt: der Abdruck"],
+ extra:`<h3>Noch wichtig</h3><ul><li>Trilobiten lebten im <b>Erdaltertum</b> (Paläozoikum), nur im Meer.</li><li>Sie sind <b>Leitfossilien</b>.</li><li>Füllt sich der Hohlraum später mit Mineralien, entsteht ein <b>Ausguss</b>.</li></ul>`,
+ karten:[["Was ist ein Abdruck?","Hohlform der Außenseite eines Lebewesens im Gestein."],["Was ist ein Trilobit?","Ausgestorbener Gliederfüßer des Meeres mit dreigeteiltem Panzer."],["Wann lebten Trilobiten?","Im Erdaltertum (Paläozoikum)."],["Was passiert mit dem Panzer?","Er löst sich auf, es bleibt ein Hohlraum."],["Was ist ein Ausguss?","Wenn sich der Hohlraum mit Mineralien füllt."],["Sind Trilobiten Leitfossilien?","Ja."]],
+ quiz:[["Ein Abdruck zeigt…",["Das Innere","Die Außenform","Die Farbe","Die DNA"],1],["Trilobiten lebten…",["Im Erdaltertum","Heute","In der Eiszeit","Im Erdmittelalter"],0],["Wo lebten Trilobiten?",["In der Luft","Im Meer","In Wüsten","In Wäldern"],1],["Was löst sich auf?",["Der Schlamm","Der Panzer","Das Gestein","Der Sauerstoff"],1],["Zu welcher Gruppe gehören sie?",["Wirbeltiere","Gliederfüßer","Weichtiere","Fische"],1]],
+ raetsel:["Ich bin ein Loch im Stein in Form eines Tieres. Das Tier ist weg. Was bin ich?","Ein Abdruck, z. B. eines Trilobiten."]},
+
+{nr:5,g:0,icon:"🧟",name:"Mumifizierung eines Lebewesens",
+ merk:"Mumie = Weichteile bleiben erhalten, weil Bakterien nicht arbeiten können.",
+ schritte:["Lebewesen stirbt in einer Umgebung ohne Verwesung","Bakterien können nicht arbeiten (zu trocken, zu kalt oder ohne Sauerstoff)","Haut, Haare, Organe bleiben erhalten","So bleibt das Tier/der Mensch tausende Jahre sichtbar"],
+ extra:`<h3>3 Arten</h3><table><tr><th>Art</th><th>Bedingung</th><th>Beispiel</th></tr><tr><td>Trocken</td><td>Wüste, Salz</td><td>Ägyptische Mumien</td></tr><tr><td>Kalt</td><td>Eis, Permafrost</td><td>Ötzi, Mammut</td></tr><tr><td>Moor</td><td>Sauerstoffarm, Säure</td><td>Moorleichen</td></tr></table>`,
+ karten:[["Was ist eine Mumie?","Ein Körper, dessen Weichteile erhalten geblieben sind."],["Warum verwest sie nicht?","Bakterien können nicht leben (trocken, kalt, ohne Sauerstoff)."],["3 Arten der Mumifizierung?","Trocken, kalt, im Moor."],["Beispiel für Kälte-Mumie?","Ötzi oder Mammut."],["Was ist besonders?","Weichteile bleiben erhalten (Haut, Haare, Organe)."],["Moorleiche: warum erhalten?","Sauerstoffarm + Säure."]],
+ quiz:[["Warum verwest eine Mumie nicht?",["Zu viel Licht","Bakterien fehlen die Bedingungen","Zu warm","Zu viel Wasser"],1],["Ötzi wurde konserviert durch…",["Hitze","Kälte/Eis","Moor","Salz"],1],["Was bleibt bei Mumien erhalten?",["Nur Knochen","Weichteile","Nur Zähne","Nichts"],1],["Moorleichen entstehen durch…",["Sauerstoffarmut und Säure","Trockenheit","Hitze","Blitze"],0],["Welche Umgebung ist ideal?",["Warm und feucht","Trocken oder kalt","Mit viel Sauerstoff","Tropenwald"],1]],
+ raetsel:["Ich liege seit 5000 Jahren im Eis und habe noch Haut und Haare. Wer bin ich?","Ötzi (Gletschermumie)."]},
+
+{nr:6,g:0,icon:"🟠",name:"Einschluss in Bernstein",
+ merk:"Bernstein = uraltes Baumharz, das Insekten wie eine Falle eingeschlossen hat.",
+ schritte:["Nadelbaum fließt Harz aus (z. B. nach Verletzung)","Insekt klebt am Harz fest","Weiteres Harz deckt es luftdicht zu","Harz fällt in den Boden und wird hart","Bernstein: Insekt ist wie in Glas erhalten"],
+ extra:`<h3>Noch wichtig</h3><ul><li>Das Harz ist <b>luftdicht</b> und <b>keimtötend</b>: nichts verwest.</li><li>Sehr viel Bernstein stammt aus dem <b>Ostseeraum</b>, ca. 40–50 Mio. Jahre alt.</li><li>Sogar feine <b>Haare, Flügel</b> sind sichtbar.</li></ul>`,
+ karten:[["Was ist Bernstein?","Versteinertes Harz von Bäumen."],["Warum bleibt das Insekt erhalten?","Harz ist luftdicht und keimtötend."],["Wie alt ist Ostsee-Bernstein?","Ca. 40–50 Mio. Jahre."],["Von welchen Bäumen?","Nadelbäumen."],["Was sieht man im Bernstein?","Insekten, Spinnen, Pflanzenteile – oft mit allen Details."],["Welche Fossilisationsart?","Einschluss."]],
+ quiz:[["Bernstein ist…",["Stein","Harz","Kohle","Knochen"],1],["Was schützt den Einschluss?",["Salz","Luftabschluss","Licht","Hitze"],1],["Woher stammt das Harz?",["Laubbäumen","Nadelbäumen","Gras","Pilzen"],1],["Was ist drin?",["Insekten","Steine","Wasser","Sand"],0],["Fossilisationsart?",["Abdruck","Steinkern","Einschluss","Inkohlung"],2]],
+ raetsel:["Ich war mal klebrig und eine tödliche Falle. Heute bin ich Schmuck mit einem Insekt drin. Wer bin ich?","Bernstein."]},
+
+{nr:7,g:0,icon:"🪵",name:"Entstehung von versteinertem Holz",
+ merk:"Versteinertes Holz = Holz wird Zelle für Zelle durch Stein (Kieselsäure) ersetzt. Die Form bleibt!",
+ schritte:["Baum stirbt und wird schnell von Sediment/Asche bedeckt","Luftabschluss: kein Verfaulen","Wasser mit gelösten Mineralien (Kieselsäure) sickert ein","Mineralien ersetzen das Holz Zelle für Zelle","Das Holz ist Stein – Jahresringe sind noch sichtbar"],
+ extra:`<h3>Noch wichtig</h3><ul><li>Das Holz selbst ist <b>weg</b>. Es ist aber <b>nachgebaut aus Stein</b> (meist Quarz/Opal).</li><li>Man erkennt <b>Jahresringe</b> und Zellstruktur.</li><li>Dauert <b>Millionen Jahre</b>.</li></ul>`,
+ karten:[["Was ist versteinertes Holz?","Holz, dessen Zellen durch Mineralien ersetzt wurden."],["Welches Mineral?","Meist Kieselsäure (Quarz/Opal)."],["Was bleibt sichtbar?","Jahresringe und Zellstruktur."],["Warum braucht es Luftabschluss?","Sonst würde das Holz verfaulen."],["Wie lange dauert es?","Millionen Jahre."],["Ist noch Holz drin?","Nein, nur Stein."]],
+ quiz:[["Womit wird das Holz ersetzt?",["Wasser","Mineralien","Kohle","Harz"],1],["Was bleibt sichtbar?",["Farbe von früher","Jahresringe","Blätter","Nichts"],1],["Warum Luftabschluss?",["Hübscher","Kein Verfaulen","Mehr Licht","Schneller wachsen"],1],["Wie nennt man den Vorgang?",["Versteinerung","Mumifizierung","Inkohlung","Einschluss"],0],["Besteht es noch aus Holz?",["Ja","Nein, aus Stein","Aus Harz","Aus Kohle"],1]],
+ raetsel:["Ich sehe aus wie Holz, bin aber Stein. Meine Jahresringe kann man noch zählen. Was bin ich?","Versteinertes Holz."]},
+
+{nr:8,g:1,icon:"🦴",name:"Homologe Organe",
+ merk:"Homolog = gleicher Bauplan, andere Funktion. Beweis für gemeinsame Vorfahren.",
+ schritte:["Gemeinsamer Vorfahre hat einen Bauplan (z. B. Vorderbein)","Arten spalten sich auf und leben in verschiedenen Umwelten","Organ passt sich an: Arm, Flosse, Flügel…","Der Grundbauplan bleibt gleich (Oberarm, Elle, Speiche, Hand)"],
+ extra:`<h3>Beispiel Vordergliedmaße</h3><p>Mensch (Arm), Wal (Flosse), Fledermaus (Flügel), Maulwurf (Grabschaufel): Alle haben <b>Oberarm, Elle, Speiche, Handknochen, Finger</b>.</p><h3>Merke</h3><p>Gleiche <b>Herkunft</b> → homolog.</p>`,
+ karten:[["Was sind homologe Organe?","Organe mit gleichem Bauplan und gleicher Herkunft, aber evtl. anderer Funktion."],["Beispiel?","Arm vom Mensch, Flosse vom Wal, Flügel der Fledermaus."],["Was beweisen sie?","Gemeinsame Abstammung."],["Was ist gleich?","Grundbauplan."],["Was ist verschieden?","Die Funktion."],["Merksatz?","Homolog = gleicher Ursprung."]],
+ quiz:[["Homologe Organe haben…",["Gleiche Funktion","Gleichen Bauplan","Gleiche Farbe","Gleiche Größe"],1],["Homologes Beispiel?",["Arm vom Mensch/Flosse vom Wal","Hai- und Delfinflosse","Vogel- und Insektenflügel","Fisch- und Käferbein"],0],["Was zeigen sie?",["Zufall","Gemeinsame Vorfahren","Gleiche Ernährung","Gleiches Alter"],1],["Welches Tier hat eine Grabschaufel als Vordergliedmaße?",["Wal","Maulwurf","Fledermaus","Mensch"],1],["Was ist bei homologen Organen verschieden?",["Herkunft","Funktion","Bauplan","Alle Knochen"],1]],
+ raetsel:["Wir haben alle Oberarm, Elle und Speiche. Ich schwimme, ich fliege, ich grabe, ich greife. Wer sind wir?","Homologe Organe (Vordergliedmaßen)."]},
+
+{nr:9,g:1,icon:"🦋",name:"Analoge Organe",
+ merk:"Analog = gleiche Funktion, anderer Bauplan. Nur ähnlich, nicht verwandt.",
+ schritte:["Zwei nicht verwandte Arten leben in gleicher Umwelt","Sie haben dasselbe Problem (z. B. fliegen)","Evolution löst es unterschiedlich","Organe sehen ähnlich aus oder funktionieren ähnlich, haben aber andere Herkunft"],
+ extra:`<h3>Beispiele</h3><ul><li>Flügel von Vogel (Knochen + Federn) und Insekt (Chitin-Haut)</li><li>Grabbein: Maulwurf und Maulwurfsgrille</li><li>Flosse: Hai und Delfin</li></ul><h3>Vergleich</h3><table><tr><th></th><th>Homolog</th><th>Analog</th></tr><tr><td>Bauplan</td><td>gleich</td><td>anders</td></tr><tr><td>Funktion</td><td>meist anders</td><td>gleich</td></tr><tr><td>Verwandt?</td><td>ja</td><td>nein</td></tr></table>`,
+ karten:[["Was sind analoge Organe?","Organe mit gleicher Funktion, aber unterschiedlichem Bauplan und Ursprung."],["Beispiel?","Vogel- und Insektenflügel."],["Was zeigen sie?","Keine Verwandtschaft, nur Anpassung."],["Warum ähnlich?","Gleiche Umwelt und Selektion."],["Homolog oder analog: Wal-Flosse/Hai-Flosse?","Analog."],["Merksatz?","Analog = gleiche Aufgabe."]],
+ quiz:[["Analoge Organe haben…",["Gleiche Herkunft","Gleiche Funktion","Gleichen Bauplan","Gleiche Knochen"],1],["Analoges Beispiel?",["Arm und Flosse (Säugetier)","Vogel- und Insektenflügel","Vorderbein Hund/Katze","Schultergelenk"],1],["Analoge Organe beweisen…",["Verwandtschaft","Nichts über Verwandtschaft","Gleiche Vorfahren","Gleiches Alter"],1],["Warum gibt es analoge Organe?",["Zufall","Gleiche Selektionsbedingungen","Verwandtschaft","Gleiches Futter"],1],["Hai- und Delfinflosse sind…",["Homolog","Analog","Rudimentär","Gleich"],1]],
+ raetsel:["Ich fliege wie ein Vogel, habe aber keine Knochen und Federn. Meine Flügel sind analog. Wer bin ich?","Ein Insekt."]},
+
+{nr:10,g:1,icon:"🧬",name:"Rudimente",
+ merk:"Rudiment = Überbleibsel. Das Organ wurde kleiner und nutzlos, weil die Vorfahren es noch brauchten.",
+ schritte:["Vorfahren nutzen ein Organ","Lebensweise ändert sich","Das Organ wird nicht mehr gebraucht","Es wird über Generationen kleiner","Ein Rest bleibt: das Rudiment"],
+ extra:`<h3>Beispiele</h3><ul><li><b>Mensch:</b> Wurmfortsatz (Blinddarm), Steißbein, Weisheitszähne</li><li><b>Wal:</b> Beckenknochen (Vorfahren hatten Beine)</li><li><b>Schlange:</b> Reste von Beinen</li><li><b>Kiwi:</b> winzige Flügel</li></ul>`,
+ karten:[["Was ist ein Rudiment?","Zurückgebildetes Organ, das seine Funktion weitgehend verloren hat."],["Beispiel Mensch?","Steißbein, Wurmfortsatz, Weisheitszähne."],["Beispiel Wal?","Beckenknochen."],["Was zeigen Rudimente?","Vorfahren hatten das Organ noch in Funktion."],["Rudiment oder nicht: Schlangenbein-Reste?","Rudiment."],["Merksatz?","Rudiment = Rest."]],
+ quiz:[["Ein Rudiment ist…",["Ein neues Organ","Ein Rest eines Organs","Ein Flügel","Ein Fossil"],1],["Beispiel beim Menschen?",["Herz","Steißbein","Lunge","Zunge"],1],["Beckenknochen beim Wal zeigen…",["Wal läuft","Vorfahren hatten Beine","Wal braucht ihn","Nichts"],1],["Warum werden Organe zurückgebildet?",["Kälte","Sie werden nicht mehr gebraucht","Sie wachsen nicht","Mutation immer"],1],["Kiwi hat…",["Große Flügel","Winzige Flügel","Keine Beine","Federn nur am Kopf"],1]],
+ raetsel:["Ich sitze am Ende der Wirbelsäule beim Menschen. Früher war ich ein Schwanz. Wer bin ich?","Das Steißbein (Rudiment)."]},
+
+{nr:11,g:1,icon:"🦈",name:"Konvergenz (Hai und Delfin)",
+ merk:"Konvergenz = nicht verwandt, aber ähnliche Form. Gleiche Umwelt, gleiche Lösung.",
+ schritte:["Hai (Fisch) und Delfin (Säugetier) sind NICHT nah verwandt","Beide leben im Wasser und jagen schnell","Selektion bevorzugt Stromlinienform und Flossen","Beide sehen ähnlich aus – Konvergenz"],
+ extra:`<h3>Hai vs. Delfin</h3><table><tr><th></th><th>Hai</th><th>Delfin</th></tr><tr><td>Gruppe</td><td>Fisch</td><td>Säugetier</td></tr><tr><td>Atmung</td><td>Kiemen</td><td>Lunge (muss auftauchen)</td></tr><tr><td>Schwanz</td><td>senkrecht</td><td>waagerecht</td></tr><tr><td>Nachwuchs</td><td>meist Eier</td><td>lebende Junge, Milch</td></tr></table><p><b>Merke:</b> Konvergenz → analoge Organe.</p>`,
+ karten:[["Was ist Konvergenz?","Ähnliche Merkmale bei nicht verwandten Arten durch gleiche Umweltbedingungen."],["Beispiel?","Hai und Delfin."],["Warum sehen sie ähnlich aus?","Gleiche Lebensweise im Wasser."],["Unterschied Atmung?","Hai: Kiemen, Delfin: Lunge."],["Unterschied Schwanz?","Hai: senkrecht, Delfin: waagerecht."],["Konvergenz führt zu…","Analogen Organen."]],
+ quiz:[["Hai und Delfin sind…",["Nah verwandt","Nicht nah verwandt","Gleich","Beides Fische"],1],["Warum ähnliche Form?",["Zufall","Selektion durch gleiche Umwelt","Verwandtschaft","Sie sind gleich alt"],1],["Wie atmet ein Delfin?",["Kiemen","Lunge","Haut","Gar nicht"],1],["Konvergenz bedeutet…",["Auseinanderentwickeln","Ähnliche Entwicklung ohne Verwandtschaft","Aussterben","Fossil"],1],["Was ist ein Delfin?",["Fisch","Säugetier","Reptil","Weichtier"],1]],
+ raetsel:["Ich sehe aus wie ein Hai, atme aber Luft und gebe Milch. Wer bin ich?","Ein Delfin."]},
+
+{nr:12,g:2,icon:"💨",name:"Bedeutung von Sauerstoff für die Entwicklung des Lebens",
+ merk:"Sauerstoff hat die Erde verändert: mehr Energie für Zellen und eine Ozonschicht als Schutzschild.",
+ schritte:["Urzeit: kaum Sauerstoff in der Luft","Cyanobakterien machen Photosynthese und erzeugen O₂ (vor ca. 2,5–3 Mrd. Jahren)","O₂ steigt, Ozonschicht (O₃) bildet sich","Ozon schützt vor UV-Strahlung → Leben kann an Land","Zellatmung mit O₂ liefert viel Energie → größere Lebewesen"],
+ extra:`<h3>2 Gründe, warum O₂ wichtig ist</h3><ol><li><b>Atmung:</b> Mit Sauerstoff gewinnt die Zelle viel mehr Energie als ohne.</li><li><b>Ozonschicht:</b> Schützt vor schädlicher UV-Strahlung.</li></ol>`,
+ karten:[["Wer erzeugte den ersten Sauerstoff?","Cyanobakterien (Blaualgen) durch Photosynthese."],["Warum ist die Ozonschicht wichtig?","Sie filtert UV-Strahlung."],["Formel Ozon?","O₃."],["Vorteil der Atmung mit O₂?","Mehr Energie für die Zelle."],["Was wurde möglich?","Leben an Land, große Lebewesen."],["Wann etwa?","Vor 2,5–3 Mrd. Jahren."]],
+ quiz:[["Wer erzeugte den ersten Sauerstoff?",["Pilze","Cyanobakterien","Dinos","Fische"],1],["Ozonschicht schützt vor…",["Kälte","UV-Strahlung","Regen","Wind"],1],["Warum ist O₂ gut für Zellen?",["Billiger","Mehr Energie","Gibt Farbe","Macht kleiner"],1],["Was wurde nach der Ozonschicht möglich?",["Leben an Land","Neue Meere","Eiszeit","Vulkane"],0],["Photosynthese erzeugt…",["CO₂","O₂","Methan","Stickstoff"],1]],
+ raetsel:["Ich bin unsichtbar, ohne mich erstickt jede Zelle, und ich bildete die Ozonschicht. Wer bin ich?","Sauerstoff (O₂)."]},
+
+{nr:13,g:2,icon:"🌱",name:"Anpassung der Pflanzen an das Landleben",
+ merk:"An Land hat die Pflanze 4 Probleme: Austrocknen, Halt, Wasser holen, Fortpflanzung. Für jedes gibt es eine Lösung.",
+ schritte:["Wasserpflanzen (Algen) erobern das Land","Schutz vor Austrocknen: Wachsschicht (Kutikula)","Wasser holen: Wurzeln","Wasser transportieren und stützen: Leitbündel mit Holz (Lignin)","Fortpflanzung ohne Wasser: Pollen und Samen"],
+ extra:`<h3>Problem → Lösung</h3><table><tr><th>Problem</th><th>Lösung</th></tr><tr><td>Austrocknen</td><td>Kutikula (Wachs), Spaltöffnungen regeln Wasserabgabe</td></tr><tr><td>Halt</td><td>Festigungsgewebe, Holz</td></tr><tr><td>Wasseraufnahme</td><td>Wurzeln</td></tr><tr><td>Transport</td><td>Leitbündel (Wasser nach oben, Zucker nach unten)</td></tr><tr><td>Fortpflanzung</td><td>Samen und Pollen statt Schwimmzellen</td></tr></table><p>Entwicklung: Moose → Farne → Samenpflanzen.</p>`,
+ karten:[["Problem 1 an Land?","Austrocknen."],["Lösung gegen Austrocknen?","Kutikula (Wachsschicht)."],["Wozu Wurzeln?","Wasser und Mineralien aufnehmen, Halt."],["Wozu Leitbündel?","Transport von Wasser und Zucker."],["Wozu Samen/Pollen?","Fortpflanzung ohne Wasser."],["Reihenfolge der Entwicklung?","Moose → Farne → Samenpflanzen."]],
+ quiz:[["Wasserverlust verhindert…",["Wurzel","Kutikula","Blüte","Frucht"],1],["Wozu Wurzeln?",["Fotosynthese","Wasseraufnahme und Halt","Fortpflanzung","Farbe"],1],["Wozu Leitbündel?",["Schutz","Transport","Farbe","Geruch"],1],["Fortpflanzung ohne Wasser durch…",["Sporen im Wasser","Samen und Pollen","Teilung","Knospen"],1],["Wer kommt zuerst?",["Samenpflanzen","Moose","Bäume","Blumen"],1]],
+ raetsel:["Ich bin ein dünner Wachsfilm auf Blättern. Ohne mich würde die Pflanze an Land austrocknen. Wer bin ich?","Die Kutikula."]},
+
+{nr:15,g:2,icon:"🌴",name:"Pflanzen vor 330 Mio. Jahren (Schachtelhalme und Baumfarne)",
+ merk:"Im Karbon wuchsen riesige Schachtelhalme und Baumfarne in warmen Sumpfwäldern. Daraus wurde Steinkohle.",
+ schritte:["Warmes, feuchtes Klima: Sumpfwälder","Riesige Schachtelhalme (Calamiten, bis 20 m) und Baumfarne wachsen","Sie vermehren sich durch Sporen (brauchen Feuchtigkeit)","Pflanzen sterben und sinken ins Wasser","Viele Schichten und Zeit: Steinkohle"],
+ extra:`<h3>Noch wichtig</h3><ul><li>Es gab <b>noch keine Blütenpflanzen</b>.</li><li>Die Luft hatte <b>viel Sauerstoff</b> – Riesenlibellen konnten leben.</li><li>Heute gibt es nur noch <b>kleine Schachtelhalme</b> (z. B. Ackerschachtelhalm) und kleine Farne.</li></ul>`,
+ karten:[["Welche Pflanzen vor 330 Mio. Jahren?","Riesige Schachtelhalme, Baumfarne, Bärlappe."],["Wie vermehren sie sich?","Durch Sporen."],["Welches Klima?","Warm und feucht (Sumpfwälder)."],["Wie hoch waren Schachtelhalme?","Bis ca. 20 m."],["Was wurde daraus?","Steinkohle."],["Gab es Blütenpflanzen?","Noch nicht."]],
+ quiz:[["Welche Pflanzen waren typisch?",["Rosen","Schachtelhalme und Baumfarne","Eichen","Gras"],1],["Vermehrung durch…",["Samen","Sporen","Früchte","Knospen"],1],["Wie war das Klima?",["Kalt","Warm und feucht","Trocken","Eiszeit"],1],["Was entstand aus den Wäldern?",["Erdöl","Steinkohle","Sand","Salz"],1],["Heutige Verwandte?",["Ackerschachtelhalm","Rose","Kiefer","Weizen"],0]],
+ raetsel:["Ich war ein Riese von 20 m, heute bin ich nur Unkraut im Garten. Wer bin ich?","Der Schachtelhalm."]}
+];
+// =====================================================================
+
+// ---- Karteikarten: genaue Fragen, einfache Antworten ----
+const KARTEN_NEU={
+1:[["Was passiert mit einem Farnblatt, das im Sumpf ins Wasser fällt und von Schlamm bedeckt wird?","Es verfault nicht ganz, weil keine Luft rankommt. Mit der Zeit wird es zu Kohle."],["Was bedeutet das Wort „Inkohlung“? (Tipp: „Kohle“ steckt drin)","Aus Pflanzenresten wird Kohle."],["Was ist vom Farnblatt am Ende im Stein zu sehen?","Ein dünnes schwarzes Bild (Kohlefilm)."],["Warum verfault das Blatt im Sumpf nicht ganz?","Im Wasser ist fast keine Luft (Sauerstoff)."],["Was wird bei der Inkohlung aus dem Blatt herausgedrückt?","Wasser und Gase. Der schwarze Kohlenstoff bleibt."],["Welcher Stoff bleibt übrig und macht alles schwarz?","Kohlenstoff."],["Wie heißen die Kohle-Stufen von weich zu hart?","Torf → Braunkohle → Steinkohle → Anthrazit."]],
+2:[["In welcher Umgebung wuchsen die Pflanzen, aus denen Steinkohle wurde?","In warmen, nassen Sumpfwäldern."],["Wie heißt die weiche erste Stufe auf dem Weg zur Kohle?","Torf."],["Was hat die toten Pflanzen zugedeckt?","Sand, Schlamm und Erde."],["Was macht aus Torf nach und nach Kohle?","Druck (Gewicht von oben) und Wärme."],["Wie lange dauert es, bis Steinkohle entsteht?","Millionen Jahre."],["Warum nennt man Kohle „fossilen Brennstoff“?","Sie stammt von Lebewesen aus der Urzeit und man kann sie verbrennen."],["Was wird frei, wenn man Kohle verbrennt?","Kohlendioxid (CO₂). Das heizt das Klima auf."]],
+3:[["Was für ein Tier war der Ammonit?","Ein ausgestorbenes Meerestier mit Spiral-Schneckenhaus, verwandt mit Tintenfischen."],["Was passiert mit dem leeren Haus eines toten Ammoniten?","Es füllt sich innen mit Schlamm."],["Was wird aus dem Schlamm im Haus?","Er wird hart wie Stein."],["Was ist ein Steinkern?","Der Stein-Klumpen, der innen im Haus entstanden ist."],["Was passiert mit der Schale selbst?","Sie löst sich meist auf."],["Was ist der Unterschied zwischen Steinkern und Abdruck?","Steinkern = Füllung von innen. Abdruck = Form von außen."],["Warum sind Ammoniten für Forscher wichtig?","Man erkennt daran, wie alt die Gesteinsschicht ist (Leitfossil)."]],
+4:[["Was war ein Trilobit?","Ein ausgestorbenes Meerestier mit hartem Panzer, sah aus wie ein flacher Käfer."],["Was passiert mit einem toten Trilobiten im Schlamm?","Der Schlamm deckt ihn zu und wird zu Stein."],["Was passiert danach mit dem Panzer?","Er löst sich auf."],["Was bleibt im Stein zurück?","Ein Loch in Tier-Form: der Abdruck."],["Ein Abdruck zeigt die … des Tieres. (innen oder außen?)","Die Außenform."],["Wann lebten die Trilobiten?","Im Erdaltertum, vor sehr langer Zeit (ca. 540–250 Mio. Jahren)."],["Was ist ein Ausguss?","Wenn sich der Abdruck später mit Stein füllt, entsteht eine Kopie des Tieres."]],
+5:[["Warum verfault ein toter Körper normalerweise?","Winzige Lebewesen (Bakterien) fressen ihn auf."],["Was brauchen diese Bakterien zum Leben?","Wasser, Wärme und Luft."],["Was ist eine Mumie?","Ein Körper, der nicht verfault ist, weil die Bakterien nicht arbeiten konnten."],["Wie entsteht eine Mumie in der Wüste?","Alles trocknet aus, die Bakterien haben kein Wasser."],["Wie entsteht eine Mumie im Eis?","Es ist zu kalt für die Bakterien (z. B. Ötzi, Mammut)."],["Wie entsteht eine Moorleiche?","Im Moor gibt es kaum Luft und viel Säure."],["Was bleibt bei einer Mumie erhalten?","Weichteile wie Haut, Haare und Organe, nicht nur Knochen."]],
+6:[["Was ist Harz?","Der klebrige Saft von Bäumen."],["Was passiert, wenn ein Insekt am Harz kleben bleibt?","Neues Harz deckt es zu."],["Was wird aus dem Harz mit der Zeit?","Es wird steinhart: Bernstein."],["Warum bleibt das Insekt im Bernstein so gut erhalten?","Das Harz hält Luft und Bakterien fern."],["Wie alt ist Bernstein von der Ostsee ungefähr?","40 bis 50 Millionen Jahre."],["Von welchen Bäumen kommt das Harz?","Von Nadelbäumen."],["Wie nennt man diese Art von Fossil?","Einschluss."]],
+7:[["Warum muss der Baum schnell zugedeckt werden?","Damit er nicht verfault."],["Was sickert in das Holz ein?","Wasser mit gelösten Steinstoffen (Mineralien)."],["Was passiert dann mit dem Holz?","Es wird nach und nach durch Stein ersetzt."],["Was ist von dem Baum noch sichtbar?","Die Form und die Jahresringe."],["Besteht versteinertes Holz noch aus Holz?","Nein, nur noch aus Stein."],["Welcher Steinstoff ist es meistens?","Kieselsäure (Quarz)."],["Wie lange dauert das?","Millionen Jahre."]],
+8:[["Was bedeutet „homolog“?","Gleicher Bau innen, auch wenn die Aufgabe verschieden ist."],["Nenne drei Tiere mit homologen Vorderbeinen.","Mensch (Arm), Wal (Flosse), Fledermaus (Flügel)."],["Welche Knochen haben diese Vorderbeine gemeinsam?","Oberarm, Elle, Speiche, Handknochen, Finger."],["Was beweisen homologe Organe?","Dass die Tiere gemeinsame Vorfahren haben."],["Hat der Maulwurf auch diesen Bauplan?","Ja, seine Grabschaufel hat die gleichen Knochen."],["Merksatz zu „homolog“?","Gleicher Bau = gleiche Herkunft."]],
+9:[["Was bedeutet „analog“?","Gleiche Aufgabe, aber anderer Bau."],["Nenne ein Beispiel für analoge Organe.","Flügel von Vogel und Insekt."],["Sind Tiere mit analogen Organen verwandt?","Nein, nicht unbedingt."],["Warum sehen analoge Organe ähnlich aus?","Die Tiere leben gleich und lösen das gleiche Problem."],["Sind Walflosse und Haiflosse homolog oder analog?","Analog."],["Wie unterscheidest du homolog und analog?","Homolog = gleicher Bau. Analog = gleiche Aufgabe."]],
+10:[["Was ist ein Rudiment?","Ein kleiner Rest eines Körperteils, der kaum noch gebraucht wird."],["Nenne ein Rudiment beim Menschen.","Das Steißbein (Rest vom Schwanz), der Wurmfortsatz am Blinddarm oder Weisheitszähne."],["Welches Rudiment hat der Wal?","Kleine Beckenknochen. Seine Vorfahren hatten Beine."],["Was zeigen Rudimente?","Die Vorfahren haben das Teil noch gebraucht."],["Hat die Schlange auch Rudimente?","Ja, kleine Reste von Beinen bei manchen Arten."],["Warum wird ein Körperteil zum Rudiment?","Es wird nicht mehr gebraucht und über viele Generationen immer kleiner."]],
+11:[["Was bedeutet Konvergenz?","Nicht verwandte Tiere sehen ähnlich aus, weil sie gleich leben."],["Welches Tierpaar ist das klassische Beispiel?","Hai und Delfin."],["Was ist ein Hai?","Ein Fisch (atmet mit Kiemen)."],["Was ist ein Delfin?","Ein Säugetier (atmet mit Lunge, gibt Milch)."],["Warum sehen beide ähnlich aus?","Beide jagen schnell im Wasser, dafür ist die Torpedo-Form am besten."],["Woran erkennt man den Unterschied?","An der Schwanzflosse: Hai senkrecht, Delfin waagerecht."],["Sind das homologe oder analoge Merkmale?","Analoge."]],
+12:[["Wie war die Luft auf der Urerde?","Fast ohne Sauerstoff."],["Wer hat zuerst Sauerstoff hergestellt?","Winzige Blaualgen (Cyanobakterien) mit Sonnenlicht."],["Wie nennt man dieses Herstellen mit Sonnenlicht?","Photosynthese."],["Wozu braucht der Körper Sauerstoff?","Um viel mehr Energie aus Nahrung zu gewinnen."],["Was ist die Ozonschicht?","Eine Schutzschicht hoch in der Luft."],["Wovor schützt die Ozonschicht?","Vor schädlicher UV-Strahlung der Sonne."],["Was wurde dadurch möglich?","Leben an Land."]],
+13:[["Was ist an Land das größte Problem für Pflanzen?","Austrocknen."],["Was schützt vor dem Austrocknen?","Eine Wachsschicht (Kutikula) auf den Blättern."],["Wozu braucht die Pflanze Wurzeln?","Um Wasser zu holen und festzustehen."],["Wozu dienen die Leitungen in der Pflanze?","Sie bringen Wasser nach oben und Zucker nach unten."],["Wie bleibt eine große Pflanze stabil?","Durch Holz (Festigungsgewebe)."],["Wie vermehren sich Landpflanzen ohne Wasser?","Mit Samen und Pollen."],["Welche Reihenfolge entstand zuerst?","Moose → Farne → Samenpflanzen."]],
+15:[["Wie war das Klima vor 330 Millionen Jahren?","Warm und feucht."],["Welche Pflanzen wuchsen damals riesig?","Schachtelhalme und Baumfarne."],["Wie hoch wurden die Schachtelhalme?","Bis etwa 20 Meter."],["Gab es damals schon Blumen?","Nein."],["Wie vermehrten sich diese Pflanzen?","Mit Sporen."],["Was wurde aus diesen Wäldern?","Steinkohle."],["Wie sehen Schachtelhalme heute aus?","Klein, zum Beispiel der Ackerschachtelhalm."]]
+};
+THEMEN.forEach(t=>{if(KARTEN_NEU[t.nr])t.karten=KARTEN_NEU[t.nr]});
+
+const app=document.getElementById("app");
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+const BILDER={1:"🌿 ➜ 🌊 ➜ 🪨 ➜ ⚫",2:"🌴 ➜ 🟫 ➜ 🪨 ➜ ⚫",3:"🐚 ➜ 🌊 ➜ 🪨 ➜ 🌀",4:"🦐 ➜ 🟫 ➜ 🪨 ➜ 🕳️",5:"🧍 ➜ 🏜️ ❄️ ➜ 🧟",6:"🌲 ➜ 🟠 ➜ 🐜 ➜ 💎",7:"🌳 ➜ 🪨 ➜ 💧 ➜ 🪵",8:"🧍 🐋 🦇 ➜ 🦴 gleicher Bauplan",9:"🐦 🦋 ➜ 🪽 gleiche Funktion",10:"🧍 🐋 🐍 ➜ 🦴 Reste",11:"🦈 ≈ 🐬 sehen gleich aus, nicht verwandt",12:"🦠 ➜ 💨 ➜ ☁️ ➜ 🌍",13:"🌊 ➜ 🌱 ➜ 🌳",15:"🌴 🌿 ➜ ⚫ Steinkohle"};
+// ---- Ganz einfach erklärt (mit Alltags-Vergleich) ----
+const EINFACH={
+1:"Ein Farnblatt fällt in eine Pfütze, in der es kaum Luft gibt. Dort kann es nicht richtig verfaulen. Dann kommt Sand darauf, der wie ein schwerer Rucksack drückt. Alles Wasser wird herausgequetscht. Übrig bleibt nur das Schwarze (Kohlenstoff): ein schwarzes Bild des Blatts im Stein.",
+2:"Stell dir vor, du presst einen nassen Schwamm ganz fest aus. Mit Pflanzen aus dem Urwald passiert das über Millionen Jahre: Erst wird es matschiger Torf, dann immer härter und schwärzer. Am Ende ist es Steinkohle. Je mehr Druck und Wärme, desto schwärzer und härter.",
+3:"Denk an ein Sandförmchen am Strand. Die Ammonitenschale ist das Förmchen. Schlamm füllt es von innen und wird hart wie Stein. Das Förmchen (die Schale) löst sich auf. Übrig bleibt der harte Klumpen von innen in Spiralform: der Steinkern.",
+4:"Wie ein Fußabdruck im weichen Schlamm: Das Tier liegt im Schlamm, der Schlamm wird zu Stein, das Tier löst sich auf. Zurück bleibt ein Loch in der Form des Tiers. Das ist der Abdruck, also die Außenform.",
+5:"Fleisch verfault, weil Bakterien es fressen. Bakterien brauchen Wasser, Wärme und Luft. Fehlt eins davon, bleibt der Körper erhalten. Wie Trockenfleisch (Wüste), wie Tiefkühlkost (Eis) oder wie Eingemachtes (Moor).",
+6:"Harz ist wie klebriger Honig vom Baum. Eine Mücke bleibt kleben, ein neuer Tropfen deckt sie zu. Das Harz wird über Millionen Jahre hart wie Glas. Die Mücke ist darin wie in einer Zeitkapsel erhalten.",
+7:"Stell dir vor, jemand tauscht ein Holzhaus Stück für Stück gegen Steine aus. Das Haus sieht noch genauso aus, ist aber jetzt aus Stein. Genau das macht mineralhaltiges Wasser mit dem Baum. Die Form und die Jahresringe bleiben.",
+8:"Wie Lego: Aus denselben Bausteinen kann man ein Auto oder ein Boot bauen. Mensch, Wal und Fledermaus haben dieselben Knochen (Oberarm, Elle, Speiche, Finger), nur anders gebaut. Gleiche Bausteine heißt: gleiche Vorfahren.",
+9:"Ein Flugzeug und ein Drachen können beide fliegen, aber sie sind ganz anders gebaut. So ist es bei Vogel und Insekt: gleiche Aufgabe (Fliegen), anderer Bau. Sie sind nicht verwandt.",
+10:"Wie ein Knopf an der Jacke, den du nie benutzt: Er ist noch da, hat aber keine Aufgabe mehr. Das Steißbein beim Menschen ist der Rest eines Schwanzes. Rudiment heißt Rest.",
+11:"Zwei Leute bauen unabhängig voneinander ein Boot. Beide Boote sehen ähnlich aus, weil das Wasser es so verlangt. Genauso Hai und Delfin: Der Hai ist ein Fisch, der Delfin ein Säugetier. Sie sehen gleich aus, weil sie im Wasser jagen.",
+12:"Eine Zelle ohne Sauerstoff ist wie ein Roller, mit Sauerstoff ist sie ein Sportwagen: viel mehr Energie. Und die Ozonschicht ist die Sonnencreme der Erde, sie hält die schädlichen UV-Strahlen ab.",
+13:"Im Wasser trägt dich das Wasser und es gibt immer zu trinken. An Land braucht die Pflanze Ausrüstung: Wurzeln = Trinkflasche, Wachsschicht = Regenjacke, Leitbündel = Strohhalm, Holz = Skelett.",
+15:"Stell dir einen Urwald vor, in dem das Unkraut aus dem Garten (Schachtelhalm) 20 Meter hoch ist. Es ist warm und nass, und es gibt noch keine Blumen. Als diese Riesen starben, wurde daraus die Steinkohle."
+};
+// ---- Fortschritt (wird im Browser gespeichert) ----
+const CHECKS=["Ganz einfach erklärt gelesen","Merksatz und Schritte gelernt","Quiz gemacht","Karteikarten durch","Rätsel gelöst"];
+function getChecks(){try{return JSON.parse(localStorage.getItem("bioChecks")||"{}")}catch(e){return {}}}
+function setChecks(o){try{localStorage.setItem("bioChecks",JSON.stringify(o))}catch(e){}}
+function toggleCheck(nr,k){const o=getChecks();let a=o[nr]||[];a=a.includes(k)?a.filter(x=>x!=k):[...a,k];o[nr]=a;setChecks(o);openTopic(THEMEN.indexOf(T),true)}
+function resetChecks(){if(confirm("Alle Häkchen löschen?")){setChecks({});home()}}
+function getDone(){const o=getChecks();return THEMEN.filter(t=>(o[t.nr]||[]).length>=CHECKS.length).map(t=>t.nr)}
+
+function home(){
+  const done=getDone(),n=THEMEN.length,ch=getChecks(),total=THEMEN.reduce((s,t)=>s+(ch[t.nr]||[]).length,0),p=Math.round(total/(n*CHECKS.length)*100);
+  const messages=["Los geht's – such dir ein Thema aus!","Guter Start, weiter so!","Schon fast die Hälfte!","Mehr als die Hälfte – stark!","Fast geschafft!","Alles gelernt! Mach noch den Gesamt-Test 🏆"];
+  const msg=messages[done.length==n?5:Math.min(4,Math.floor(done.length/n*5))];
+  let h=`<div class="hero"><div class="hero-t">Morgen ist Test! 🎯</div><div>${msg}</div>
+    <div class="bar"><div style="width:${p}%"></div></div><small>${done.length} von ${n} Themen fertig · ${total} von ${n*CHECKS.length} Häkchen · <a href="#" style="color:#fff" onclick="resetChecks();return false">zurücksetzen</a></small></div>
+    <h3 style="color:#8b5cf6">📋 Dein Lernplan</h3>
+    <div class="steps"><div class="step st1"><span>1</span><div><b>Lernen</b><br>Geh die Themen unten der Reihe nach durch. Pro Thema: gelber Kasten lesen → Merksatz → Quiz → Häkchen setzen.<br><small>${done.length} von ${n} Themen fertig</small></div></div>
+    <div class="step st2"><span>2</span><div><b>Nochmal gucken</b><br>Wiederhole alles, bevor du getestet wirst:<br>
+      <button class="btn red" onclick="spickzettel()">📄 Spickzettel</button><button class="btn red" onclick="alleKarten()">🃏 Alle Karten</button><button class="btn red" onclick="zufallsRaetsel()">🧩 Wer bin ich?</button></div></div>
+    <div class="step st3"><span>3</span><div><b>Der Test</b><br>5 Teile: Ankreuzen, Richtig/Falsch, Zuordnen, Wer bin ich, Reihenfolge. Am Ende bekommst du eine Note.<br>
+      <button class="btn" onclick="testStart()">🏆 Test starten</button></div></div></div>`;
+  GRUPPEN.forEach((g,gi)=>{
+    h+=`<h3 class="g${gi}">${g}</h3><div class="grid">`;
+    THEMEN.forEach((t,i)=>{if(t.g==gi)h+=`<div class="tile g${t.g}${done.includes(t.nr)?" done":""}" onclick="openTopic(${i})"><span class="nr">${done.includes(t.nr)?"✓":t.nr}</span><b>${t.name}</b><small>${(ch[t.nr]||[]).length}/${CHECKS.length} erledigt</small></div>`});
+    h+='</div>';
+  });
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+let T;
+function openTopic(i,keep){
+  T=THEMEN[i];const mine=getChecks()[T.nr]||[];
+  app.innerHTML=`<div class="g${T.g}"><button class="back" onclick="home()">← Zurück</button><h2>${T.name}</h2>
+    <div class="bild">${BILDER[T.nr]||T.icon}</div>
+    <div class="einfach"><b>🧒 Ganz einfach erklärt</b><br>${EINFACH[T.nr]||""}</div>
+    <div class="merk">${T.merk}</div>
+    <h3>Das musst du wissen</h3><ol>${T.schritte.map(s=>`<li>${s}</li>`).join("")}</ol>
+    ${T.extra}
+    <h3>Jetzt testen</h3>
+    <button class="btn" onclick="ueben('quiz')">Quiz starten</button><button class="btn red" onclick="ueben('karten')">Karteikarten</button><button class="btn red" onclick="ueben('raetsel')">Rätsel</button>
+    <div id="content" style="margin-top:18px"></div>
+    <h3>✅ Meine Checkliste</h3>
+    <div class="check">${CHECKS.map((c,k)=>`<label class="chk${mine.includes(k)?" on":""}"><input type="checkbox" ${mine.includes(k)?"checked":""} onchange="toggleCheck(${T.nr},${k})"> ${c}</label>`).join("")}</div>
+    ${mine.length>=CHECKS.length?'<div class="einfach">🎉 Thema fertig! Auf zum nächsten.</div>':""}</div>`;
+  if(!keep)window.scrollTo(0,0);
+}
+function ueben(t){
+  const c=document.getElementById("content");
+  if(t=="karten")karten(c);
+  if(t=="quiz")quiz(c,T.quiz.map(q=>({q:q[0],o:q[1],a:q[2]})));
+  if(t=="raetsel")raetsel(c);
+  c.scrollIntoView({behavior:"smooth"});
+}
+function gesamtTest(){
+  const all=[];THEMEN.forEach(t=>t.quiz.forEach(q=>all.push({q:q[0],o:q[1],a:q[2]})));
+  app.innerHTML=`<button class="back" onclick="home()">← Zurück</button><h2>🏆 Gesamt-Test</h2><div id="content"></div>`;
+  quiz(document.getElementById("content"),shuffle(all).slice(0,20));
+}
+const SPICK={
+1:"Ein Farnblatt wurde vor sehr langer Zeit unter Schlamm begraben. Dort war keine Luft, deshalb ist es nicht ganz verfault. Der Druck hat es flach und schwarz gemacht. Heute sieht man im Stein ein schwarzes Bild vom Blatt.",
+2:"Riesige Sumpfwälder starben ab und wurden mit Erde und Sand zugedeckt. Das Gewicht hat alles Millionen Jahre lang zusammengedrückt und heiß gemacht. Aus den Pflanzen wurde schwarze Kohle, die man verbrennen kann.",
+3:"Ein Tier mit Schneckenhaus stirbt. Das Haus füllt sich innen mit Schlamm. Der Schlamm wird zu Stein. Das Haus selbst löst sich auf. Übrig bleibt der Stein-Klumpen von innen, in Spiralform.",
+4:"Ein Meerestier (sieht aus wie ein flacher Käfer) liegt im Schlamm. Der Schlamm wird zu Stein, das Tier verschwindet. Es bleibt ein Loch in der Form des Tieres. Das ist der Abdruck von außen.",
+5:"Normalerweise fressen winzige Lebewesen einen toten Körper auf. Wenn es zu trocken, zu kalt oder ohne Luft ist, können sie das nicht. Dann bleibt der Körper erhalten, wie Trockenfleisch.",
+6:"Bäume machen klebrigen Saft. Ein Insekt bleibt daran kleben und wird zugedeckt. Der Saft wird mit der Zeit steinhart wie Glas. Das Insekt ist darin perfekt erhalten.",
+7:"Ein Baum fällt um und wird schnell mit Erde bedeckt, damit er nicht verfault. Wasser bringt Steinstoffe mit und tauscht das Holz nach und nach gegen Stein aus. Es sieht aus wie Holz, ist aber Stein.",
+8:"Menschenarm, Walflosse und Fledermausflügel sehen verschieden aus und haben verschiedene Aufgaben. Innen haben alle die gleichen Knochen. Das zeigt: Sie haben gemeinsame Vorfahren. Merke: gleicher Bau = verwandt.",
+9:"Vogel und Insekt können beide fliegen. Ihre Flügel sind aber ganz anders gebaut, und die Tiere sind nicht verwandt. Merke: gleiche Aufgabe, anderer Bau = nicht verwandt.",
+10:"Manche Körperteile braucht man nicht mehr und sie bleiben als kleiner Rest, zum Beispiel das Steißbein (Rest vom Schwanz). Das zeigt: Unsere Vorfahren haben das Teil noch gebraucht.",
+11:"Hai (ein Fisch) und Delfin (ein Säugetier) sehen fast gleich aus, sind aber nicht verwandt. Beide leben im Wasser und müssen schnell schwimmen, deshalb haben sie die gleiche Form. Der Delfin atmet Luft, der Hai nicht.",
+12:"Früher gab es fast keinen Sauerstoff in der Luft. Winzige Lebewesen haben ihn mit Sonnenlicht gemacht. Mit Sauerstoff hat der Körper viel mehr Energie. Dazu schützt eine Schicht aus Sauerstoff (Ozon) vor schädlichen Sonnenstrahlen. Erst dadurch ging Leben an Land.",
+13:"Im Wasser ist alles leicht. An Land muss die Pflanze vier Dinge lösen: nicht austrocknen (Wachsschicht), Wasser holen (Wurzeln), Wasser hochbringen und stabil sein (Leitungen und Holz), sich ohne Wasser vermehren (Samen).",
+15:"Vor etwa 330 Millionen Jahren war es warm und feucht. Es gab riesige Schachtelhalme und Baumfarne (bis 20 m hoch), aber noch keine Blumen. Aus diesen Wäldern wurde später die Steinkohle."
+};
+const WOERTER=[
+["Fossil","Ein Überrest oder eine Spur von etwas, das vor sehr langer Zeit gelebt hat."],
+["Evolution","Die langsame Veränderung von Lebewesen über viele, viele Generationen."],
+["Sediment","Sand, Schlamm oder Ton, der sich ablagert und andere Dinge zudeckt."],
+["Luftabschluss","Keine Luft kommt dran. Ohne Luft verfault vieles nicht."],
+["Verwesen / verfaulen","Wenn ein toter Körper von winzigen Lebewesen (Bakterien) aufgefressen wird."],
+["Kohlenstoff","Der schwarze Stoff in Kohle."],
+["Karbon","Ein Zeitabschnitt vor ca. 300–360 Mio. Jahren, mit vielen Sumpfwäldern."],
+["Leitfossil","Ein Fossil, an dem man erkennt, wie alt die Gesteinsschicht ist."],
+["Mineralien","Stoffe aus dem Stein, die im Wasser gelöst sein können."],
+["Harz","Klebriger Saft von Bäumen."],
+["Homolog","Gleicher Bau, oft andere Aufgabe. Zeigt Verwandtschaft."],
+["Analog","Gleiche Aufgabe, anderer Bau. Keine Verwandtschaft."],
+["Rudiment","Ein kleiner Rest eines Körperteils, den man nicht mehr braucht."],
+["Konvergenz","Zwei Arten sehen ähnlich aus, weil sie gleich leben, nicht weil sie verwandt sind."],
+["Photosynthese","Pflanzen machen mit Sonnenlicht Zucker und Sauerstoff."],
+["Ozonschicht","Schutzschicht hoch in der Luft, die schädliches Sonnenlicht (UV) abhält."],
+["Kutikula","Dünne Wachsschicht auf Blättern gegen das Austrocknen."],
+["Sporen","Winzige Teilchen zum Vermehren, bei Farnen und Schachtelhalmen (statt Samen)."],
+["Säugetier","Tier, das Junge bekommt und mit Milch füttert, z. B. Delfin, Mensch."]
+];
+function spickzettel(){
+  let h=`<button class="back" onclick="home()">← Zurück</button><h2>📄 Spickzettel</h2><p>Alles in einfachen Worten. Wenn du ein Wort nicht kennst, schau ganz unten ins Wörterbuch.</p>`;
+  GRUPPEN.forEach((g,gi)=>{h+=`<div class="g${gi}"><h3>${g}</h3>`;
+    THEMEN.filter(t=>t.g==gi).forEach(t=>{h+=`<div class="merk spick" style="font-weight:500"><b>${t.nr}. ${t.name}</b><br>${SPICK[t.nr]}<br><span style="font-size:26px">${BILDER[t.nr]||""}</span></div>`});
+    h+='</div>'});
+  h+=`<h3 style="color:#8b5cf6">📖 Wörterbuch: schwere Wörter einfach erklärt</h3><table>${WOERTER.map(w=>`<tr><th>${w[0]}</th><td>${w[1]}</td></tr>`).join("")}</table>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+// ================= DER TEST (5 verschiedene Aufgabentypen) =================
+function testStart(){
+  const quizAll=THEMEN.flatMap(t=>t.quiz.map(q=>({q:q[0],o:q[1],a:q[2]})));
+  const cards=THEMEN.flatMap(t=>t.karten.map(k=>({q:k[0],a:k[1],nr:t.nr})));
+  const tasks=[];
+  shuffle(quizAll).slice(0,5).forEach(q=>tasks.push({teil:"Teil 1 · Ankreuzen",max:1,render:(b,f)=>taskMC(b,f,q.q,q.o,q.a)}));
+  shuffle(cards).slice(0,5).forEach(c=>{
+    const wahr=Math.random()<.5,other=shuffle(cards.filter(x=>x.nr!=c.nr))[0];
+    tasks.push({teil:"Teil 2 · Richtig oder falsch?",max:1,render:(b,f)=>taskTF(b,f,c,wahr?c.a:other.a,wahr)});
+  });
+  const pairs=shuffle(cards.filter(c=>c.a.length<70)).slice(0,4);
+  tasks.push({teil:"Teil 3 · Zuordnen",max:pairs.length,render:(b,f)=>taskMatch(b,f,pairs)});
+  shuffle(THEMEN).slice(0,3).forEach(t=>{
+    const opts=[t,...shuffle(THEMEN.filter(x=>x!=t)).slice(0,3)].map(x=>x.raetsel[1]);
+    tasks.push({teil:"Teil 4 · Wer bin ich?",max:1,render:(b,f)=>taskMC(b,f,"🧩 "+t.raetsel[0],opts,0)});
+  });
+  const ot=shuffle(THEMEN)[0];
+  tasks.push({teil:"Teil 5 · Reihenfolge",max:1,render:(b,f)=>taskOrder(b,f,ot)});
+  runTasks(tasks);
+}
+function runTasks(tasks){
+  let i=0,pts=0;const max=tasks.reduce((s,t)=>s+t.max,0);
+  function show(){
+    if(i>=tasks.length){
+      const pr=Math.round(pts/max*100);
+      const [note,txt]=pr>=92?["1","Sehr gut 🏆"]:pr>=81?["2","Gut 👍"]:pr>=67?["3","Befriedigend 🙂"]:pr>=50?["4","Ausreichend – wiederhole nochmal (Schritt 2)"]:pr>=30?["5","Mangelhaft – geh nochmal zu Schritt 1"]:["6","Noch mal von vorne lernen"];
+      app.innerHTML=`<h2>Ergebnis</h2><div class="hero"><div class="hero-t">${pts} von ${max} Punkten (${pr} %)</div><div style="font-size:22px">ungefähr Note ${note}: ${txt}</div></div>
+        <button class="btn" onclick="testStart()">Neuer Test</button><button class="btn red" onclick="home()">Zur Startseite</button>`;return}
+    const t=tasks[i];
+    app.innerHTML=`<button class="back" onclick="if(confirm('Test abbrechen?'))home()">← Abbrechen</button><small>Aufgabe ${i+1} von ${tasks.length} · ${pts} Punkte</small><h3 style="margin-top:6px">${t.teil}</h3><div id="tb"></div><button class="btn" id="tn" style="display:none">Weiter ➜</button>`;
+    t.render(document.getElementById("tb"),p=>{pts+=p;const n=document.getElementById("tn");n.style.display="inline-block";n.onclick=()=>{i++;show()}});
+  }
+  show();
+}
+function taskMC(b,fin,q,opts,a){
+  b.innerHTML=`<p style="font-weight:700">${q}</p><div id="o"></div>`;
+  const o=b.querySelector("#o");let done=false;
+  shuffle(opts.map((t,k)=>[t,k])).forEach(([t,k])=>{const x=document.createElement("button");x.className="opt";x.textContent=t;x.dataset.k=k;
+    x.onclick=()=>{if(done)return;done=true;if(k==a)x.classList.add("right");else{x.classList.add("wrong");o.querySelector(`[data-k="${a}"]`).classList.add("right")}fin(k==a?1:0)};o.appendChild(x)});
+}
+function taskTF(b,fin,c,shown,wahr){
+  b.innerHTML=`<p><b>Stimmt das?</b></p><div class="riddle"><b>${c.q}</b><br>→ ${shown}</div><div id="r"></div><button class="btn" id="y">✅ Richtig</button><button class="btn red" id="n">❌ Falsch</button>`;
+  let done=false;
+  const ans=g=>{if(done)return;done=true;const ok=g==wahr;
+    b.querySelector("#r").innerHTML=ok?"<p>✅ Stimmt!</p>":`<p>❌ Leider falsch. ${wahr?"Die Aussage war richtig.":"Richtig wäre: <b>"+c.a+"</b>"}</p>`;fin(ok?1:0)};
+  b.querySelector("#y").onclick=()=>ans(true);b.querySelector("#n").onclick=()=>ans(false);
+}
+function taskMatch(b,fin,pairs){
+  const answers=shuffle(pairs.map(p=>p.a));
+  b.innerHTML=`<p>Wähle bei jeder Frage die passende Antwort aus.</p>`+pairs.map((p,i)=>`<div class="riddle"><b>${p.q}</b><br><select id="m${i}" style="width:100%;padding:8px;margin-top:8px;font-size:16px;border-radius:8px"><option value="">– auswählen –</option>${answers.map(a=>`<option>${a}</option>`).join("")}</select><div id="mr${i}"></div></div>`).join("")+`<button class="btn" id="chk">Prüfen</button>`;
+  b.querySelector("#chk").onclick=function(){
+    let ok=0;pairs.forEach((p,i)=>{const v=b.querySelector("#m"+i).value,r=v==p.a;if(r)ok++;
+      b.querySelector("#mr"+i).innerHTML=r?"✅":`❌ Richtig: <b>${p.a}</b>`;b.querySelector("#m"+i).disabled=true});
+    this.style.display="none";fin(ok)};
+}
+function taskOrder(b,fin,t){
+  b.innerHTML=`<p><b>${t.name}</b><br>Tippe die Schritte in der richtigen Reihenfolge an.</p><div id="st"></div><div id="rs"></div>`;
+  let next=0,fehler=0;const box=b.querySelector("#st");
+  shuffle(t.schritte.map((s,i)=>[s,i])).forEach(([s,i])=>{const x=document.createElement("button");x.className="opt";x.textContent=s;
+    x.onclick=()=>{if(x.classList.contains("picked"))return;
+      if(i==next){x.classList.add("picked");x.textContent=(next+1)+". "+s;next++;if(next==t.schritte.length){b.querySelector("#rs").innerHTML=fehler?`<p>Geschafft mit ${fehler} Fehler(n).</p>`:"<p>🎉 Perfekt!</p>";fin(fehler?0:1)}}
+      else{fehler++;x.classList.add("wrong");setTimeout(()=>x.classList.remove("wrong"),500)}};box.appendChild(x)});
+}
+
+function alleKarten(){
+  T={karten:THEMEN.flatMap(t=>t.karten)};
+  app.innerHTML=`<button class="back" onclick="home()">← Zurück</button><h2>🃏 Alle Karteikarten</h2><div id="content"></div>`;
+  karten(document.getElementById("content"));
+}
+function zufallsRaetsel(){
+  const t=THEMEN[Math.floor(Math.random()*THEMEN.length)];
+  app.innerHTML=`<button class="back" onclick="home()">← Zurück</button><h2>🧩 Wer bin ich?</h2>
+    <div class="riddle"><p>${t.raetsel[0]}</p><button class="btn" onclick="document.getElementById('za').style.display='block'">Lösung zeigen</button>
+    <div class="ans" id="za">${t.raetsel[1]}<br><small>Thema ${t.nr}: ${t.name}</small></div></div>
+    <button class="btn red" onclick="zufallsRaetsel()">Nächstes Rätsel ➜</button>`;
+}
+
+// ---- Karteikarten ----
+function karten(c){
+  let deck=shuffle([...T.karten]),show=false,ok=0,bad=0;
+  c.innerHTML=`<small id="kc"></small><div class="card" id="kcard"></div><small>Klick = umdrehen</small><br>
+   <button class="btn" id="kok">✅ Gewusst</button><button class="btn red" id="kbad">❌ Nicht gewusst</button><div id="ks"></div>`;
+  const card=c.querySelector("#kcard");
+  function r(){
+    if(!deck.length){card.textContent="🎉 Alle Karten geschafft!";c.querySelector("#kc").textContent="";return}
+    card.textContent=show?deck[0][1]:deck[0][0];card.style.background=show?"#fff9c4":"";
+    c.querySelector("#kc").textContent="Noch "+deck.length+" Karten";
+    c.querySelector("#ks").textContent="Gewusst: "+ok+" | Nicht gewusst: "+bad;
+  }
+  card.onclick=()=>{show=!show;r()};
+  const next=g=>{if(!deck.length)return;const k=deck.shift();if(g)ok++;else{bad++;deck.push(k)}show=false;r()};
+  c.querySelector("#kok").onclick=()=>next(true);
+  c.querySelector("#kbad").onclick=()=>next(false);
+  r();
+}
+
+// ---- Quiz (qs = Liste von {q,o,a}) ----
+function quiz(c,list){
+  let qs=shuffle([...list]),i=0,pts=0,done=false;
+  function r(){
+    if(i>=qs.length){c.innerHTML=`<h3>Fertig! ${pts} von ${qs.length} richtig.</h3><button class="btn" id="again">Nochmal</button>`;c.querySelector("#again").onclick=()=>quiz(c,list);return}
+    const q=qs[i];done=false;
+    c.innerHTML=`<small>Frage ${i+1}/${qs.length} · Punkte: ${pts}</small><h3>${q.q}</h3><div id="o"></div><button class="btn" id="n">Weiter ➜</button>`;
+    const o=c.querySelector("#o");
+    shuffle(q.o.map((t,k)=>[t,k])).forEach(([t,k])=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.dataset.k=k;
+      b.onclick=()=>{if(done)return;done=true;if(k==q.a){b.classList.add("right");pts++}else{b.classList.add("wrong");o.querySelector(`[data-k="${q.a}"]`).classList.add("right")}};
+      o.appendChild(b)});
+    c.querySelector("#n").onclick=()=>{if(done){i++;r()}};
+  }
+  r();
+}
+
+// ---- Rätsel: Wer bin ich + Reihenfolge-Spiel ----
+function raetsel(c){
+  c.innerHTML=`<div class="riddle"><b>🧩 Wer bin ich?</b><p>${T.raetsel[0]}</p><button class="btn" id="show">Lösung zeigen</button><div class="ans" id="ans">${T.raetsel[1]}</div></div>
+   <div class="riddle"><b>🔢 Bringe in die richtige Reihenfolge!</b><p><small>Tippe die Schritte der Reihe nach an.</small></p><div id="steps"></div><div id="res"></div><button class="btn" id="reset">Neu mischen</button></div>`;
+  c.querySelector("#show").onclick=()=>c.querySelector("#ans").style.display="block";
+  function game(){
+    let next=0;const res=c.querySelector("#res");res.textContent="";
+    const box=c.querySelector("#steps");box.innerHTML="";
+    shuffle(T.schritte.map((s,i)=>[s,i])).forEach(([s,i])=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=s;
+      b.onclick=()=>{
+        if(b.classList.contains("picked"))return;
+        if(i==next){b.classList.add("picked");b.textContent=(next+1)+". "+s;next++;
+          if(next==T.schritte.length)res.innerHTML="🎉 <b>Richtig!</b>";}
+        else{b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),500)}
+      };box.appendChild(b);
+    });
+  }
+  c.querySelector("#reset").onclick=game;game();
+}
+
+// ---- Simulation: Inkohlung ----
+function inkohlungTool(c){
+  const S=[
+   {n:"Frischer Farn / Sumpfwald",C:"ca. 45 %",w:"hoch (ca. 80 %)",col:"#43a047",t:"Die Pflanzen leben im Sumpfwald (Karbon)."},
+   {n:"Torf",C:"ca. 55–60 %",w:"hoch",col:"#8d6e63",t:"Pflanzen sinken ins sauerstoffarme Wasser und werden kaum abgebaut."},
+   {n:"Braunkohle",C:"ca. 65–75 %",w:"mittel",col:"#6d4c41",t:"Sedimente decken zu. Druck und Wärme steigen, Wasser entweicht."},
+   {n:"Steinkohle",C:"ca. 80–90 %",w:"niedrig",col:"#37474f",t:"Weitere Versenkung: CO₂ und Methan entweichen. Farne bleiben als Kohlefilm."},
+   {n:"Anthrazit",C:"über 90 %",w:"sehr niedrig",col:"#111",t:"Höchste Stufe: fast reiner Kohlenstoff."}
+  ];
+  c.innerHTML=`<p>Schiebe den Regler: Zeit, Druck und Temperatur nehmen zu.</p><input type="range" min="0" max="4" value="0" id="sl"><div class="stage" id="st"></div>`;
+  const sl=c.querySelector("#sl"),st=c.querySelector("#st");
+  function r(){const s=S[sl.value];st.style.background=s.col;
+    st.innerHTML=`<h3 style="margin:0;color:#fff">${s.n}</h3><p>${s.t}</p><b>Kohlenstoff:</b> ${s.C}<br><b>Wassergehalt:</b> ${s.w}`}
+  sl.oninput=r;r();
+}
+
+home();
+</script>
+</body>
+</html>
