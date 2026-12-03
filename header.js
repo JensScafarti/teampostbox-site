@@ -5,8 +5,10 @@
     { datum: '2026-12-03', name: 'Letis Bio-Lernseite', seite: 'bio.html' },
   ].sort((a, b) => b.datum.localeCompare(a.datum));
   const datei = location.pathname.split('/').pop().replace('ansehen', 'index') || 'index.html';
-  // Die Startseite heißt im Netz "./", beim Doppelklick auf dem PC "ansehen.html".
-  const adresse = seite => seite !== 'index.html' ? seite : location.protocol === 'file:' ? 'ansehen.html' : './';
+  // Die nackte Adresse (teampostbox.com) öffnet immer das neueste Projekt.
+  if (location.pathname === '/' && !location.hash && PROJEKTE[0].seite !== 'index.html') return location.replace(PROJEKTE[0].seite);
+  // Beim Doppelklick auf dem PC heißt die Präsentation "ansehen.html".
+  const adresse = seite => seite === 'index.html' && location.protocol === 'file:' ? 'ansehen.html' : seite;
   const leiste = document.createElement('header');
   leiste.className = 'projekte';
   leiste.innerHTML = `<style>
@@ -21,5 +23,5 @@
     @media print { .projekte { display: none; } }
   </style>` + PROJEKTE.map(p => `<a href="${adresse(p.seite)}"${p.seite === datei ? ' aria-current="page"' : ''}>${p.name}</a>`).join('')
     + '<a class="impressum" href="impressum.html">Impressum</a>';
-  document.body.before(leiste);
+  addEventListener('DOMContentLoaded', () => document.body.before(leiste));
 })();
