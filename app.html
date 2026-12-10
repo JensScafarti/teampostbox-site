@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leti Lernen</title>
+<!-- iPhone: als App auf dem Home-Bildschirm -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leti Lernen">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ec4899">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{--ink:#1f2a44;--mute:#6a7590}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#eaf1ff,#fdf6ff 60%,#fff);color:var(--ink)}
+  #home{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 30px)}
+  .logo{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 16px #8b5cf655}
+  h1{font-size:30px;font-weight:800;margin:14px 0 2px;background:linear-gradient(90deg,#ec4899,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--mute);margin:0 0 22px}
+  .app{display:flex;gap:16px;align-items:center;background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #1f2a4414;cursor:pointer;border:2px solid transparent;text-decoration:none;color:inherit}
+  .app:active{transform:scale(.98)}
+  .app .ic{flex:none;width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px}
+  .app b{font-size:19px;display:block}
+  .app small{color:var(--mute);font-size:14px}
+  .sub2{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .sub2 button{border:0;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;background:#f3e8ff;color:#6d28d9;font-family:inherit}
+  .app.soon{opacity:.55;cursor:default}
+  .i1{background:linear-gradient(135deg,#fbcfe8,#ddd6fe)}
+  .i2{background:linear-gradient(135deg,#1f2937,#7f1d1d)}
+  .i3{background:linear-gradient(135deg,#fde68a,#fed7aa)}
+  .tip{font-size:14px;color:var(--mute);background:#fff;border:2px dashed #ddd6fe;border-radius:14px;padding:12px 14px;margin-top:20px}
+  /* Unterseite im App-Rahmen */
+  #view{display:none;position:fixed;inset:0;background:#fff;flex-direction:column}
+  #bar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff}
+  #bar button{background:#ffffff33;border:0;color:#fff;font-size:16px;font-weight:600;padding:8px 14px;border-radius:12px}
+  #bar span{font-weight:700;font-size:16px}
+  #frame{flex:1;border:0;width:100%}
+</style>
+</head>
+<body>
+<div id="home">
+  <img class="logo" src="icon-180.png" alt="">
+  <h1>Leti Lernen</h1>
+  <p class="sub">Alle Schulprojekte an einem Ort</p>
+
+  <div class="app" onclick="openApp('bio.html','Bio')">
+    <div class="ic i1">🧬</div>
+    <div><b>Bio · Fossilien &amp; Evolution</b><small>Lernen, Karteikarten, Quiz und Test</small></div>
+  </div>
+  <div class="app" onclick="openApp('index.html','Nie wieder ist jetzt')">
+    <div class="ic i2">🕯️</div>
+    <div><b>Geschichte · Nie wieder ist jetzt</b><small>Präsentation über Rechtsextremismus</small>
+      <div class="sub2"><button onclick="event.stopPropagation();openApp('index.html','Nie wieder ist jetzt')">▶ Präsentation</button><button onclick="event.stopPropagation();openApp('lernzettel.html','Nie wieder ist jetzt · Lernzettel')">📝 Lernzettel</button></div></div>
+  </div>
+  <div class="app soon">
+    <div class="ic i3">✝️</div>
+    <div><b>Religion</b><small>Kommt bald …</small></div>
+  </div>
+
+  <div class="tip" id="tip">📱 <b>Als App aufs iPhone:</b> In Safari unten auf <b>Teilen</b> (Viereck mit Pfeil) tippen → <b>„Zum Home-Bildschirm“</b> → Hinzufügen.</div>
+</div>
+
+<div id="view">
+  <div id="bar"><button onclick="closeApp()">← Apps</button><span id="vt"></span></div>
+  <iframe id="frame" title="Projekt"></iframe>
+</div>
+
+<script>
+function openApp(url,title){
+  document.getElementById("vt").textContent=title;
+  document.getElementById("frame").src=url;
+  document.getElementById("view").style.display="flex";
+  history.pushState({app:url},"");
+}
+function closeApp(fromPop){
+  document.getElementById("view").style.display="none";
+  document.getElementById("frame").src="about:blank";
+  if(!fromPop&&history.state&&history.state.app)history.back();
+}
+window.onpopstate=()=>closeApp(true);
+// Tipp ausblenden, wenn schon als App geöffnet
+if(window.navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.getElementById("tip").style.display="none";
+// Offline-Unterstützung
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
