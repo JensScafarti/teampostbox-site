@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernzettel Sport in der Zukunft</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+/* Ein Lernzettel pro Person (Farbe = Person), danach ein gemeinsamer Zettel.
+   Pro Folie: Darum geht's → Das sagst du (wörtlich) → Übergabe. Hell, damit man ihn gut drucken kann. */
+@font-face{font-family:"Space Grotesk";src:url("fonts/SpaceGrotesk.ttf") format("truetype");font-weight:300 700;font-display:swap}
+:root{color-scheme:light;--bg:#F1E6D2;--page:#FFFFFF;--ink:#1E1812;--soft:#5E5245;--line:#E3D6C2;
+  --L:#C2362A;--F:#2B5FB8;--A:#2F7D5B;--info:#FBF5EA;
+  --head:"Space Grotesk","Segoe UI",Arial,sans-serif;--body:-apple-system,"Segoe UI",Inter,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding:28px 16px 60px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+p{margin:0}
+.top{max-width:860px;margin:0 auto 18px;display:flex;gap:14px 24px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.top h1{font-size:32px}
+.top p{color:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a,.tabs button{text-decoration:none;color:var(--ink);background:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 15px var(--body);display:inline-flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 3px 0 #D6C3A4}
+.tabs a i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tabs button{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
+.sheet{max-width:860px;margin:0 auto 34px;background:var(--page);border-radius:14px;box-shadow:0 18px 26px -20px rgba(60,40,10,.45);overflow:hidden}
+.sheet.L{--c:var(--L)}.sheet.F{--c:var(--F)}.sheet.A{--c:var(--A)}.sheet.G{--c:var(--ink)}
+.band{background:var(--c);color:#fff;padding:20px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.band h2{font-size:30px}
+.band span{font-weight:600;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px}
+.part{padding:22px 26px 6px;border-bottom:1px solid var(--line)}
+.part:last-child{border-bottom:0;padding-bottom:22px}
+.part h3{font-size:22px;color:var(--c);margin-bottom:10px}
+.why{background:var(--info);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.why b{color:var(--c)}
+.say{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:10px}
+.say li{position:relative;padding:10px 14px 10px 44px;border:2px solid var(--line);border-radius:10px}
+.say li::before{content:"🗣";position:absolute;left:12px;top:10px}
+.say li.do::before{content:"👉"}
+.say li.do{background:#FFFBF2;border-style:dashed}
+.say q{quotes:"„" "“"}
+.say small{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.handover{display:inline-block;margin-bottom:18px;font-weight:700;background:var(--c);color:#fff;border-radius:999px;padding:6px 16px}
+table{width:100%;border-collapse:collapse;margin-bottom:14px}
+td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.qa dt{font-weight:700;margin-top:12px}
+.qa dd{margin:2px 0 0;color:var(--soft)}
+@media print{
+  body{background:#fff;padding:0;font-size:13.5px}
+  .tabs,.top p.hint{display:none}
+  .sheet{box-shadow:none;border:1px solid #ccc;page-break-after:always;margin:0 auto 0;border-radius:0}
+  .band,.handover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Lernzettel: Sport in der Zukunft</h1><p>Für Leticia, Fjodor und Alessandra · ca. 10 Minuten</p></div>
+  <nav class="tabs">
+    <a href="#leticia" style="--c:var(--L)"><i></i>Leticia</a>
+    <a href="#fjodor" style="--c:var(--F)"><i></i>Fjodor</a>
+    <a href="#alessandra" style="--c:var(--A)"><i></i>Alessandra</a>
+    <a href="#alle" style="--c:var(--ink)"><i></i>Für alle</a>
+    <button onclick="print()">🖨 Drucken</button>
+  </nav>
+</header>
+
+<!-- ================= LETICIA ================= -->
+<section class="sheet L" id="leticia">
+  <div class="band"><h2>Leticia</h2><span>Folie 1 + Folie 4 · ca. 4 Minuten</span></div>
+
+  <div class="part">
+    <h3>Folie 1 · Wie sieht Sport in der Zukunft aus?</h3>
+    <p class="why"><b>Darum geht's:</b> Du begrüßt die Klasse, stellst die große Frage und zeigst, wer was vorstellt. Dann lässt du abstimmen.</p>
+    <ul class="say">
+      <li><q>Hallo zusammen! Unser Thema heißt: Wie sieht Sport in der Zukunft aus?</q></li>
+      <li><q>Stellt euch vor: Roboter spielen Fußball, eine KI ist Schiedsrichter, und ihr macht Wettkämpfe mit einer VR-Brille. So könnte Sport in 20 oder 30 Jahren aussehen.</q></li>
+      <li><q>Wir haben drei Teile: Fjodor zeigt euch Sportarten der Zukunft. Alessandra prüft, ob die neue Technik fair ist. Und ich mache am Ende unser Fazit.</q></li>
+      <li><q>Jetzt seid ihr dran: Was macht ihr lieber, echten Sport oder E-Sport? Hand hoch!</q><small>Für jede Hand einmal auf den passenden Knopf tippen.</small></li>
+      <li class="do">Wenn Zeit ist: den Basketball greifen und in den Korb werfen. <q>Übrigens: Hier könnt ihr sogar Körbe werfen!</q></li>
+    </ul>
+    <span class="handover">Übergabe: „Fjodor, du bist dran!“</span>
+  </div>
+
+  <div class="part">
+    <h3>Folie 4 · Unser Fazit</h3>
+    <p class="why"><b>Darum geht's:</b> Du fasst zusammen, sagst unsere Meinung, lässt noch einmal abstimmen und bedankst dich.</p>
+    <ul class="say">
+      <li><q>Was heißt das jetzt alles? Technik macht Sport besser, wenn sie hilft und für alle gleich ist. Wenn nur noch die Technik gewinnt, nicht.</q></li>
+      <li><b>Chancen:</b> <q>Der Schiedsrichter macht weniger Fehler, Sensoren schützen vor Verletzungen, und Menschen mit Behinderung können mitmachen.</q></li>
+      <li><b>Gefahren:</b> <q>Reiche Länder können sich bessere Technik kaufen. Dann gewinnt nicht der beste Sportler, sondern die beste Technik.</q></li>
+      <li><b>Was bleibt:</b> <q>Am Ende zählt der Mensch: Training, Teamgeist und Fair Play. Das kann keine Technik ersetzen.</q></li>
+      <li><b>Unsere Meinung</b> vorlesen: <q>Technik im Sport ist gut, wenn sie dem Menschen hilft und für alle gleich ist. Wenn am Ende nur noch die Technik gewinnt und nicht der Mensch, finden wir das falsch.</q></li>
+      <li><q>Letzte Frage an euch: Soll ein Läufer mit Prothese gegen Läufer ohne Prothese antreten dürfen?</q><small>Abstimmen lassen und tippen.</small></li>
+      <li><q>Danke fürs Zuhören! Habt ihr Fragen?</q></li>
+    </ul>
+    <span class="handover">Fragen beantworten wir alle zusammen (siehe Zettel „Für alle“).</span>
+  </div>
+</section>
+
+<!-- ================= FJODOR ================= -->
+<section class="sheet F" id="fjodor">
+  <div class="band"><h2>Fjodor</h2><span>Folie 2 · ca. 3 Minuten</span></div>
+  <div class="part">
+    <h3>Folie 2 · Sportarten der Zukunft</h3>
+    <p class="why"><b>Darum geht's:</b> Du zeigst 6 Ideen, wie Sport in Zukunft aussehen könnte. Du liest vorne die Idee vor, dann drehst du die Karte um. Hinten steht, was es heute schon gibt.</p>
+    <ul class="say">
+      <li><q>Ich zeige euch sechs Ideen, wie Sport in Zukunft aussehen könnte. Zu jeder gibt es heute schon einen echten Anfang.</q></li>
+      <li>🤖 <b>Roboter gegen Weltmeister:</b> <q>Roboter könnten irgendwann gegen die echten Fußball-Weltmeister spielen. Das ist ein echtes Ziel: Beim RoboCup wollen Forscher das bis 2050 schaffen. 2026 haben zum ersten Mal zwei Roboter-Teams 11 gegen 11 gespielt.</q></li>
+      <li>🥽 <b>Wettkämpfe mit VR-Brille:</b> <q>Mit einer VR-Brille könntet ihr zu Hause gegen Leute auf der ganzen Welt laufen oder boxen. Fitness-Spiele mit VR-Brille gibt es heute schon.</q></li>
+      <li>🦾 <b>Sport mit Roboter-Anzug:</b> <q>Menschen, die im Rollstuhl sitzen, könnten mit einem Roboter-Anzug laufen und Sport machen. Beim Cybathlon 2024 sind 67 Teams mit Prothesen und solchen Anzügen angetreten.</q></li>
+      <li>🚁 <b>Drohnen-Rennen im Stadion:</b> <q>Drohnen-Rennen könnten in großen Stadien stattfinden, vielleicht sogar bei Olympia. Die Drohnen fliegen heute schon über 100 km/h schnell.</q></li>
+      <li>🎮 <b>E-Sport bei Olympia:</b> <q>Vielleicht wird E-Sport einmal olympisch. Bei den Asienspielen 2026 gibt es schon Medaillen dafür.</q></li>
+      <li>⛷️ <b>Skifahren in der Halle:</b> <q>Wegen dem Klimawandel schneit es weniger. Vielleicht fährt man bald vor allem in Hallen Ski. Bei Olympia 2022 in Peking lag fast nur Kunstschnee.</q></li>
+      <li><q>Niemand weiß genau, wie die Zukunft wird. Aber zu jeder Idee gibt es heute schon einen Anfang.</q></li>
+      <li class="do">Wenn die Zeit knapp ist: nur 3 Karten umdrehen (Roboter, Roboter-Anzug, Skihalle).</li>
+    </ul>
+    <span class="handover">Übergabe: „Alessandra zeigt euch jetzt, ob das alles fair ist.“</span>
+  </div>
+</section>
+
+<!-- ================= ALESSANDRA ================= -->
+<section class="sheet A" id="alessandra">
+  <div class="band"><h2>Alessandra</h2><span>Folie 3 · ca. 3 Minuten</span></div>
+  <div class="part">
+    <h3>Folie 3 · Technik der Zukunft: fair oder unfair?</h3>
+    <p class="why"><b>Darum geht's:</b> Du prüfst mit der Klasse, ob neue Technik im Sport fair wäre. Die Ampel zeigt unsere Antwort: <span class="dot" style="background:#2E9E5B"></span>fair, <span class="dot" style="background:#E0A100"></span>kommt drauf an, <span class="dot" style="background:#D8392B"></span>unfair.</p>
+    <ul class="say">
+      <li><q>Neue Technik kann Sport besser machen, aber ist das auch fair? Wir haben fünf Ideen geprüft. Grün heißt fair, Gelb heißt kommt drauf an, Rot heißt unfair. Sucht euch eine aus!</q><small>Die Klasse wählen lassen und den Knopf antippen.</small></li>
+      <li>🤖 <b>KI-Schiedsrichter</b> (gelb): <q>Eine KI könnte das ganze Spiel pfeifen. Schon heute gibt es den Video-Schiedsrichter, und bei der WM 2022 hat ein Computer Abseits fast automatisch erkannt. Weniger Fehler wären gerecht. Aber: Wer kontrolliert die KI?</q><small>Frage: Würdet ihr einer KI als Schiedsrichter vertrauen?</small></li>
+      <li>🦿 <b>Super-Prothesen</b> (gelb): <q>Prothesen könnten einmal besser sein als echte Beine. Der Weitspringer Markus Rehm springt mit Prothese so weit, dass er nicht zu Olympia durfte. Man vermutete einen Vorteil.</q><small>Frage: Ab wann ist eine Prothese ein Vorteil?</small></li>
+      <li>📡 <b>Sensoren überall</b> (grün): <q>Kleidung könnte live messen, ob man müde ist oder sich verletzen könnte. Profis tragen heute schon GPS-Westen im Training. Das schützt, aber: Wer bekommt die Daten?</q></li>
+      <li>👟 <b>Super-Ausrüstung</b> (rot): <q>Schuhe und Anzüge machen immer schneller. Für Laufschuhe gibt es seit 2020 Regeln, und Hightech-Schwimmanzüge sind seit 2010 verboten. Sonst gewinnt nicht der Beste, sondern der Reichste.</q></li>
+      <li>🥽 <b>VR-Wettkämpfe</b> (grün): <q>Jeder kann von zu Hause mitmachen, egal wo er wohnt. Aber man trifft sich nicht mehr echt.</q><small>Frage: Ist das noch richtiger Sport?</small></li>
+      <li class="do">Wenn die Zeit knapp ist: nur 2 oder 3 Ideen besprechen. Die Klasse darf aussuchen.</li>
+    </ul>
+    <span class="handover">Übergabe: „Leticia, jetzt kommt unser Fazit.“</span>
+  </div>
+</section>
+
+<!-- ================= FÜR ALLE ================= -->
+<section class="sheet G" id="alle">
+  <div class="band"><h2>Für alle</h2><span>Ablauf · Bedienung · Fragen</span></div>
+  <div class="part">
+    <h3>Ablauf und Zeit</h3>
+    <table>
+      <tr><th>Folie</th><th>Wer</th><th>Zeit</th></tr>
+      <tr><td>1 · Wie sieht Sport in der Zukunft aus?</td><td><span class="dot" style="background:var(--L)"></span>Leticia</td><td>ca. 2 Min.</td></tr>
+      <tr><td>2 · Sportarten der Zukunft</td><td><span class="dot" style="background:var(--F)"></span>Fjodor</td><td>ca. 3 Min.</td></tr>
+      <tr><td>3 · Technik der Zukunft: fair oder unfair?</td><td><span class="dot" style="background:var(--A)"></span>Alessandra</td><td>ca. 3 Min.</td></tr>
+      <tr><td>4 · Unser Fazit</td><td><span class="dot" style="background:var(--L)"></span>Leticia</td><td>ca. 2 Min.</td></tr>
+    </table>
+  </div>
+  <div class="part">
+    <h3>So bedient ihr die Präsentation</h3>
+    <ul class="say">
+      <li class="do">Weiter und zurück: Pfeiltasten ← → oder die Pfeil-Knöpfe unten rechts.</li>
+      <li class="do">Spickzettel: Taste <b>S</b> oder Knopf unten links.</li>
+      <li class="do">Vollbild: Taste <b>F</b>.</li>
+      <li class="do">Basketball: Ball greifen, ziehen und loslassen.</li>
+    </ul>
+  </div>
+  <div class="part">
+    <h3>Wenn die Klasse fragt</h3>
+    <dl class="qa">
+      <dt>Was ist der RoboCup?</dt><dd>Ein Wettbewerb, bei dem Roboter Fußball spielen. Das Ziel: Bis 2050 sollen Roboter die Fußball-Weltmeister schlagen.</dd>
+      <dt>Was ist ein Exoskelett?</dt><dd>Ein Roboter-Anzug, den man anzieht. Motoren helfen, Beine oder Arme zu bewegen.</dd>
+      <dt>Was ist der Cybathlon?</dt><dd>Ein Wettkampf in der Schweiz für Menschen mit Behinderung, die mit Technik antreten, zum Beispiel mit Prothesen.</dd>
+      <dt>Warum durfte Markus Rehm nicht zu Olympia?</dt><dd>Man vermutete, dass seine Beinprothese ihm einen Vorteil beim Absprung gibt. Er hätte beweisen müssen, dass das nicht so ist.</dd>
+      <dt>Warum wurden die Schwimmanzüge verboten?</dt><dd>Mit ihnen fielen sehr viele Weltrekorde. Es sollte wieder der beste Schwimmer gewinnen und nicht der beste Anzug.</dd>
+      <dt>Was ist Kunstschnee?</dt><dd>Schnee aus Maschinen. Sie sprühen Wasser in die kalte Luft, das dann gefriert.</dd>
+      <dt>Was ist ein Video-Schiedsrichter?</dt><dd>Ein Schiedsrichter, der sich strittige Szenen noch einmal am Bildschirm ansieht, zum Beispiel Tore und Fouls.</dd>
+    </dl>
+  </div>
+</section>
+</body>
+</html>

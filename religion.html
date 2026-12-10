@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sport in der Zukunft</title>
+<meta name="description" content="Religions-Präsentation: Sport in der Zukunft – was es schon gibt und ob es fair ist.">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#E8C995">
+<style>
+/* Aufbau wie „Nie wieder ist jetzt“: ruhige dunkle Folien, eine Akzentfarbe (hier Lavendel statt Gold).
+   Pro Folie: kleine Foliennummer → große Überschrift → „Kurz gesagt“ → ein Inhalt zum Mitmachen. */
+@font-face{font-family:"Space Grotesk";src:url("fonts/SpaceGrotesk.ttf") format("truetype");font-weight:300 700;font-display:swap}
+:root{
+  color-scheme:dark;
+  --paper:#23252E; --card:#2C2F3A; --card-2:#343846; --line:#3B3F4D;
+  --ink:#ECEDF2; --ink-soft:#A9AEBD; --marker:#B9A3F7; --marker-2:#D9CCFF; --good:#6FCF97; --red:#EE7468; --mid:#E8C46A;
+  --night:#171922;
+  --head:"Space Grotesk","Segoe UI",Arial,sans-serif; --body:-apple-system,"Segoe UI",Inter,Arial,sans-serif;
+  --wrap:1140px; --navh:58px;
+  --card-face:linear-gradient(145deg,#303441,#272A34);
+  --card-depth:0 0 0 1px rgba(225,228,248,.15),-5px -5px 16px rgba(190,190,240,.08),0 0 4px 4px #000,0 0 10px 2px rgba(0,0,0,.9),0 6px 10px -2px #000;
+  --card-depth-up:0 0 0 1px rgba(225,228,248,.22),-8px -8px 22px rgba(190,190,240,.1),0 0 6px 5px #000,0 0 18px 4px rgba(0,0,0,.85),0 22px 30px -8px #000;
+  --raise:0 0 0 1px rgba(225,228,248,.1),0 0 8px rgba(0,0,0,.5),0 2px 3px rgba(0,0,0,.9),0 7px 12px -3px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.15);
+  --raise-down:0 0 0 1px rgba(225,228,248,.13),inset 0 3px 6px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:700;text-wrap:balance;font-family:var(--head)}
+p{margin:0}
+.mark{color:var(--marker)}
+.hand{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.sheet{position:relative;border-radius:12px;background:var(--card-face);box-shadow:var(--card-depth)}
+
+/* Kopfleiste */
+.nav{position:sticky;top:0;z-index:30;height:var(--navh);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px));background:rgba(35,37,46,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(225,228,248,.06)}
+.nav-in{max-width:var(--wrap);height:100%;margin-inline:auto;display:flex;align-items:center;gap:18px}
+.brand{font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--marker)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--ink-soft);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:6px;white-space:nowrap;display:flex;gap:6px}
+.links a b{opacity:.6}
+.links a.on{color:var(--ink);background:linear-gradient(145deg,#3B3F4D,#2B2E38);box-shadow:var(--raise)}
+.links a.on b{color:var(--marker);opacity:1}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--marker)}
+
+/* Folien */
+.slide{min-height:calc(100vh - var(--navh));scroll-snap-align:start;scroll-margin-top:var(--navh);padding-block:64px;display:flex;align-items:center;position:relative;border-bottom:1px solid rgba(0,0,0,.35)}
+.slide::before{content:"";position:absolute;inset:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 88% 8%,rgba(185,163,247,.08),transparent 60%),radial-gradient(60% 50% at 0% 100%,rgba(111,207,151,.04),transparent 60%)}
+.slide:nth-of-type(odd)::before{background:radial-gradient(70% 55% at 10% 8%,rgba(185,163,247,.07),transparent 60%),radial-gradient(60% 50% at 100% 100%,rgba(232,196,106,.04),transparent 60%)}
+.slide-in{width:100%;max-width:var(--wrap);margin-inline:auto;display:grid;gap:36px}
+.slide-head{display:grid;gap:14px;max-width:860px}
+.slide-no{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--marker)}
+.slide-no::before{content:"Folie "}
+.slide h2{font-size:clamp(38px,5.4vw,66px);line-height:1.05;letter-spacing:-.01em}
+.kurz{font-size:23px;line-height:1.5;color:#C9CCD8;max-width:60ch}
+.kurz b{color:var(--ink);font-weight:600;margin-right:4px}
+.reveal{opacity:0}
+.reveal.seen{opacity:1;animation:land .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes land{from{opacity:0;transform:translateY(18px)}}
+
+/* Folie 1 */
+.hero{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:var(--night);overflow:hidden}
+.hero::before{display:none}
+#bahn{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(23,25,34,.96) 10%,rgba(23,25,34,.6) 50%,rgba(23,25,34,.2) 100%)}
+.hero .slide-in{position:relative;z-index:1;align-self:end;gap:26px}
+.from{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.hero h1{font-size:clamp(52px,9.5vw,124px);line-height:.95;letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;animation:wordIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 120ms + 200ms)}
+.hero h1 .hl{color:var(--marker)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.35em)}}
+.ask{font-size:clamp(19px,2.2vw,24px);color:var(--ink-soft);max-width:48ch}
+.ask b{color:var(--ink);font-weight:600}
+.plan{display:flex;flex-wrap:wrap;gap:8px}
+.plan a{display:flex;gap:10px;text-decoration:none;color:var(--ink);border-radius:8px;padding:8px 14px;font-size:15px}
+.plan a b{color:var(--marker)}
+
+/* Abstimmung */
+.vote{display:grid;gap:12px;max-width:620px}
+.vote-q{font-family:var(--head);font-weight:700;font-size:20px}
+.vote-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vote button{position:relative;overflow:hidden;border:0;border-radius:10px;padding:14px 18px;text-align:left;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vote button .bar{position:absolute;inset:0 auto 0 0;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);z-index:0}
+.vote button.ja .bar{background:rgba(111,207,151,.18)}
+.vote button.nein .bar{background:rgba(238,116,104,.18)}
+.vote button span,.vote button em{position:relative;z-index:1}
+.vote button em{font-style:normal;font-family:var(--head);font-size:24px}
+.vote button.ja em{color:var(--good)}.vote button.nein em{color:var(--red)}
+.vote small{font-size:13px;color:var(--ink-soft)}
+
+/* Folie 2: Karten zum Umdrehen */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flip{perspective:1200px;border:0;padding:0;background:none;text-align:left;min-height:240px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.flip:hover{transform:translateY(-6px)}
+.flip-in{position:relative;width:100%;height:100%;min-height:240px;transition:transform .6s cubic-bezier(.3,.8,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px;display:flex;flex-direction:column;gap:8px;border-radius:12px;background:var(--card-face);box-shadow:var(--card-depth)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#38324F,#2A263B)}
+.face .ref{font-size:13px;font-weight:600;color:var(--marker);letter-spacing:.04em}
+.face .big-ic{font-size:44px;line-height:1;margin-top:10px}
+.face h3{font-size:22px;line-height:1.2;margin-top:auto}
+.face q{font-size:15px;color:var(--ink-soft);font-style:italic;quotes:"„" "“"}
+.face .tap{font-size:13px;color:var(--ink-soft)}
+.face.back p{font-size:17px;line-height:1.5}
+.face.back p b{color:var(--marker-2)}
+.rule{font-size:17px;color:var(--ink);background:rgba(185,163,247,.1);border:1px solid rgba(185,163,247,.35);border-radius:10px;padding:12px 16px;max-width:75ch}
+.rule b{color:var(--marker);margin-right:4px}
+
+/* Folie 3: Technik auf dem Prüfstand */
+.test{display:grid;gap:16px}
+.test-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.test-bar button{border:0;border-radius:8px;padding:14px 6px;font-size:15px;font-weight:600;color:var(--ink-soft);display:grid;gap:2px;justify-items:center;text-align:center}
+.test-bar button i{font-style:normal;font-size:22px}
+.test-bar button[aria-pressed="true"]{transform:translateY(1px);box-shadow:var(--raise-down)!important;color:var(--ink)!important;background:linear-gradient(145deg,#2B2E38,#353946)!important}
+.verdict{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:24px;align-items:start}
+.light{display:grid;gap:8px;justify-items:center;padding:14px 10px;border-radius:12px;background:#1A1C23;box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
+.light i{width:34px;height:34px;border-radius:50%;background:#2A2D36;box-shadow:inset 0 2px 4px rgba(0,0,0,.6);transition:background .3s,box-shadow .3s}
+.light.g .lg{background:var(--good);box-shadow:0 0 18px var(--good)}
+.light.y .ly{background:var(--mid);box-shadow:0 0 18px var(--mid)}
+.light.r .lr{background:var(--red);box-shadow:0 0 18px var(--red)}
+.light span{font-size:13px;font-weight:600;text-align:center;color:var(--ink-soft)}
+.v-what{font-family:var(--head);font-size:26px;line-height:1.2}
+.v-real{margin-top:12px;font-size:16px;color:var(--ink-soft);padding:10px 14px;border-left:3px solid var(--mid);background:rgba(232,196,106,.06);border-radius:0 8px 8px 0}
+.v-real b{color:var(--mid)}
+.v-faith{margin-top:14px;font-size:18px;line-height:1.55}
+.v-faith b{color:var(--marker)}
+.v-ref{margin-top:10px;font-size:14px;color:var(--ink-soft)}
+.verdict-in{animation:land .45s cubic-bezier(.2,.7,.2,1) both}
+
+/* Folie 4 */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.act{padding:24px;display:grid;gap:8px;align-content:start;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.act:hover{transform:translateY(-6px);box-shadow:var(--card-depth-up)}
+.act .pair{font-family:var(--head);font-weight:700;font-size:24px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.act .pair span{color:var(--marker)}
+.act p{font-size:16px;color:var(--ink-soft)}
+.end{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start;padding-top:22px;border-top:1px solid var(--line)}
+.end blockquote{margin:0;font-family:var(--head);font-weight:500;font-size:clamp(21px,2.4vw,28px);line-height:1.3}
+.end blockquote span{color:var(--marker)}
+.end cite{display:block;font-style:normal;font-family:var(--body);font-size:14px;color:var(--ink-soft);margin-top:8px}
+.meinung{padding:20px 22px;display:grid;gap:8px}
+.meinung p{font-size:17px}
+.meinung p b{color:var(--marker)}
+.thanks{font-family:var(--head);font-weight:700;font-size:clamp(26px,3.2vw,38px);text-align:center;padding-top:6px}
+.thanks span{color:var(--marker)}
+
+/* Knöpfe wie im Geschichts-Projekt: erhaben, beim Klick eingedrückt */
+.plan a,.vote button,.test-bar button,.pager button,.spick-btn{background:linear-gradient(145deg,#3B3F4D,#2B2E38);box-shadow:var(--raise);transition:transform .12s ease,box-shadow .12s ease,color .2s}
+.plan a:hover,.vote button:hover,.test-bar button:hover,.pager button:hover,.spick-btn:hover{background:linear-gradient(145deg,#444958,#313542)}
+.plan a:active,.vote button:active,.test-bar button:active,.pager button:active,.spick-btn:active{transform:translateY(1px);box-shadow:var(--raise-down)}
+
+/* Steuerung */
+.dots{position:fixed;z-index:28;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots a{width:10px;height:10px;border-radius:50%;background:#3A3E4A;font-size:0;box-shadow:inset 0 1px 2px rgba(0,0,0,.8);transition:background .2s,transform .2s}
+.dots a.on{background:var(--marker);transform:scale(1.4);box-shadow:0 0 10px rgba(185,163,247,.6)}
+.pager{position:fixed;z-index:28;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center}
+.pager button{border:0;width:42px;height:42px;border-radius:8px;font-size:18px}
+.pager span{font-size:14px;color:var(--ink-soft);padding:0 8px;font-variant-numeric:tabular-nums}
+.timer{cursor:pointer}
+.spick-btn{position:fixed;z-index:35;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));border:0;font-size:14px;padding:10px 14px;border-radius:8px;display:flex;gap:8px;align-items:center;color:var(--ink-soft)}
+.spick-btn kbd{font-family:var(--body);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.spick{position:fixed;z-index:35;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));padding:16px 18px;display:grid;gap:8px;background:var(--card-2);border-radius:12px;box-shadow:var(--card-depth);animation:land .3s ease-out both}
+.spick[hidden]{display:none}
+.spick .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--marker)}
+.spick h4{font-size:18px}
+.spick ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px;color:var(--ink-soft)}
+.credits{max-width:var(--wrap);margin:0 auto;padding-block:48px 110px;font-size:15px;color:var(--ink-soft);display:grid;gap:14px;border-top:1px solid var(--line)}
+.q-title{font-size:clamp(24px,3vw,32px);color:var(--ink)}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.q-grid h4{font-size:15px;color:var(--marker);margin-bottom:8px;letter-spacing:.04em}
+.q-grid ul{margin:0;padding-left:18px;display:grid;gap:8px;line-height:1.5}
+.credits a{color:var(--marker-2)}
+.q-note{font-size:13px}
+.zettel-link a{display:inline-block;font-weight:700;font-size:18px;text-decoration:none;background:var(--marker);color:#fff!important;padding:10px 18px;border-radius:999px}
+@media (max-width:760px){.q-grid{grid-template-columns:1fr}}
+.credits a{color:var(--ink-soft)}
+
+@media (max-width:1000px){.flips{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr}.end{grid-template-columns:1fr}.dots{display:none}.test-bar{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){body{font-size:17px}.links{display:none}.flips{grid-template-columns:1fr}.verdict{grid-template-columns:1fr}.light{grid-auto-flow:column;justify-content:start;align-items:center}.vote-row{grid-template-columns:1fr}.spick-btn kbd{display:none}#pageNo{display:none}.test-bar{grid-template-columns:1fr 1fr}.kurz{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1}}
+
+
+/* Wer trägt vor? (wie im Geschichts-Projekt) */
+.slide-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.who{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--ink);background:linear-gradient(145deg,#3B3F4D,#2B2E38);box-shadow:var(--raise);border-radius:999px;padding:4px 14px 4px 4px}
+.who i{width:26px;height:26px;border-radius:50%;background:var(--marker);color:#1A1530;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.plan a small{font-size:12px;color:var(--ink-soft);margin-left:4px}
+/* Prüfstand übersichtlicher */
+.v-row{margin-top:14px;display:grid;gap:4px}
+.v-row p{font-size:18px;line-height:1.5}
+.v-row p b{color:var(--ink)}
+.v-row.faith p b{color:var(--marker)}
+.v-lab{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.v-row.faith .v-lab{color:var(--marker)}
+.v-row:first-of-type{padding-bottom:14px;border-bottom:1px solid var(--line)}
+
+/* Startfolie: große Frage + Themen-Übersicht */
+.hero h1.q1{font-size:clamp(42px,6.8vw,92px);line-height:1}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px}
+.theme{position:relative;display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink);padding:18px 18px 16px;border-radius:12px;background:var(--card-face)}
+.theme .t-ic{font-size:30px;line-height:1}
+.theme .t-no{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--marker);margin-top:6px}
+.theme b{font-family:var(--head);font-size:20px;line-height:1.2}
+.theme small{font-size:14px;color:var(--ink-soft)}
+.t-who{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;margin-top:8px}
+.t-who i{width:22px;height:22px;border-radius:50%;background:var(--marker);color:#1A1530;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.flips.six{grid-template-columns:repeat(3,1fr)}
+.face.back{gap:10px}
+.face.back p.now{font-size:14px;color:var(--ink-soft);border-top:1px solid rgba(255,255,255,.1);padding-top:8px}
+.face.back p.now b{color:var(--mid)}
+.flips.six .flip,.flips.six .flip-in{min-height:230px}
+.flips.six .flip,.flips.six .flip-in{min-height:200px}
+@media (max-width:1000px){.themes{grid-template-columns:1fr}.flips.six{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.flips.six{grid-template-columns:1fr}}
+/* ===== Infoboxen wie echte Tasten: dicke Unterkante, 3D-Kippen, beim Drücken eingedrückt ===== */
+.key{--ty:0px;--rx:0deg;--ry:0deg;--edge:8px;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty))!important;transition:transform .16s cubic-bezier(.3,.7,.4,1.3),box-shadow .16s ease!important;transform-style:preserve-3d;will-change:transform;cursor:pointer}
+.key.sheet,.key .face,.key.capb{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.3),0 0 0 1px rgba(225,228,248,.12),0 var(--edge) 0 #121319,0 calc(var(--edge) + 1px) 0 rgba(225,228,248,.07),0 calc(var(--edge) + 14px) 26px -6px rgba(0,0,0,.85)!important;transition:box-shadow .16s ease}
+.key:hover{--ty:-3px;--edge:11px}
+.key.pressed{--ty:7px;--edge:2px;transition-duration:.07s!important}
+.key.pressed.sheet,.key.pressed .face,.key.pressed.capb{transition-duration:.07s}
+.flip.key:hover{--ty:-3px}
+.test-bar button.key[aria-pressed="true"]{--ty:6px;--edge:2px}
+.vote button.key,.plan a.key,.test-bar button.key{border-radius:10px}
+.act:hover,.flip:hover{box-shadow:none}
+
+/* ================= DESIGN „SPORTHALLE“: Holzboden, bunte Spielfeldlinien, Trikotnummern ================= */
+:root{color-scheme:light;
+  --paper:#E8C995; --card:#FFFDF8; --card-2:#FFF8EC; --line:#D9BE92;
+  --ink:#2B1E12; --ink-soft:#6E5641; --marker:#D8392B; --marker-2:#B02A1E; --blue:#2E6CD0; --yellow:#F2B705; --good:#2E9E5B; --red:#D8392B; --mid:#E0A100;
+  --card-face:linear-gradient(180deg,#FFFFFF,#FFF7EA);
+  --card-depth:0 0 0 1px rgba(120,80,30,.18),0 6px 0 #B58A57,0 14px 24px -8px rgba(70,40,10,.45);
+  --card-depth-up:0 0 0 1px rgba(120,80,30,.22),0 9px 0 #B58A57,0 20px 30px -8px rgba(70,40,10,.5);
+  --raise:0 0 0 1px rgba(120,80,30,.2),0 4px 0 #B58A57,0 8px 14px -6px rgba(70,40,10,.4),inset 0 1px 0 #fff;
+  --raise-down:0 0 0 1px rgba(120,80,30,.25),0 1px 0 #B58A57,inset 0 2px 4px rgba(70,40,10,.25);
+}
+body{background-color:#E6C48D;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(110,70,20,.10) 0 2px,transparent 2px 150px),
+    repeating-linear-gradient(90deg,transparent 0 75px,rgba(255,255,255,.07) 75px 150px),
+    repeating-linear-gradient(0deg,rgba(150,100,40,.05) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,#EDCF9E,#E2BC84);
+  background-attachment:fixed}
+/* Spielfeldlinien pro Folie: rot, blau, gelb im Wechsel */
+.slide{border-bottom:0}
+.slide::before{background:none!important;border-top:6px solid var(--marker);inset:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) auto;height:0}
+#f2::before{border-top-color:var(--blue)}#f3::before{border-top-color:var(--yellow)}#f4::before{border-top-color:#2E9E5B}
+.slide::after{content:"";position:absolute;left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));right:calc(-1 * max(16px,env(safe-area-inset-left,0px)));bottom:26px;height:0;border-top:4px solid rgba(46,108,208,.55);pointer-events:none;z-index:-1}
+/* Startfolie: Mittelkreis wie auf dem Spielfeld */
+.hero{background:transparent}
+#bahn{display:none}
+.hero::after{background:none;border:6px solid rgba(255,255,255,.75);border-radius:50%;width:min(56vw,620px);height:min(56vw,620px);inset:auto;right:-6vw;top:50%;transform:translateY(-50%)}
+.hero::before{display:block!important;content:"";position:absolute;top:0;bottom:0;right:calc(min(56vw,620px)/2 - 6vw - 3px);width:6px;height:auto;background:rgba(255,255,255,.75);border:0;inset:0 auto 0 auto;left:auto}
+.hero h1 .hl,.mark{color:var(--marker)}
+.from{color:var(--ink-soft)}
+.ask b,.kurz b{color:var(--ink)}
+.kurz{color:#4A3726}
+/* Trikotnummern */
+.slide-no{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.08em;padding:4px 12px;border-radius:6px;box-shadow:0 3px 0 #1D4E9E}
+.slide-no::before{content:"FOLIE "}
+.slide-no small{opacity:.8}
+.who{background:#fff!important;box-shadow:var(--raise)!important;color:var(--ink)}
+.who i,.t-who i{background:var(--marker);color:#fff}
+/* Kopfleiste */
+.nav{background:rgba(255,253,248,.92);border-bottom:4px solid var(--marker);box-shadow:none}
+.brand{color:var(--ink)}
+.links a{color:var(--ink-soft)}
+.links a.on{color:var(--ink);background:#fff!important}
+.progress{background:var(--yellow);height:4px;bottom:-4px}
+/* Karten & Knöpfe hell */
+.sheet,.face,.theme{background:var(--card-face)!important;color:var(--ink)}
+.plan a,.vote button,.test-bar button,.pager button,.spick-btn{background:linear-gradient(180deg,#FFFFFF,#FFF4E2)!important;color:var(--ink)!important}
+.plan a:hover,.vote button:hover,.test-bar button:hover,.pager button:hover,.spick-btn:hover{background:#FFFFFF!important}
+.test-bar button[aria-pressed="true"]{background:linear-gradient(180deg,#FFE9A8,#FFD966)!important;color:var(--ink)!important}
+.face.back{background:linear-gradient(180deg,#EAF2FF,#DCE9FF)!important}
+.face.back p{color:#1E2F52}.face.back p b{color:var(--blue)!important}
+.face.back p.now{color:#4A5A7A;border-top-color:rgba(46,108,208,.25)}.face.back p.now b{color:var(--marker)!important}
+.face .ref,.theme .t-no{color:var(--blue)}
+.face q,.face .tap,.theme small{color:var(--ink-soft)}
+.key.sheet,.key .face,.key.capb{box-shadow:0 0 0 1px rgba(120,80,30,.2),inset 0 1px 0 #fff,0 var(--edge) 0 #B58A57,0 calc(var(--edge) + 1px) 0 rgba(90,55,20,.35),0 calc(var(--edge) + 12px) 22px -8px rgba(70,40,10,.5)!important}
+.rule{background:#FFF6D6!important;border:0!important;color:var(--ink)}
+.rule b{color:var(--marker)}
+.vote-q{color:var(--ink)}.vote small{color:var(--ink-soft)}
+.vote button.ja .bar{background:rgba(46,158,91,.22)}.vote button.nein .bar{background:rgba(216,57,43,.2)}
+.vote button.nein em{color:var(--marker)}
+/* Ampel: echtes Ampel-Gehäuse */
+.light{background:#2B2B2B;box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 4px 0 #111}
+.light span{color:#eee}
+.v-what{color:var(--ink)}
+.v-row p{color:#3B2A1B}.v-row p b{color:var(--ink)}
+.v-row.faith p b{color:var(--blue)}
+.v-lab{color:var(--marker)}.v-row.faith .v-lab{color:var(--blue)}
+.v-row:first-of-type{border-bottom-color:var(--line)}
+.v-ref,.v-ref b{color:var(--ink-soft)}
+.act .pair span{color:var(--marker)}.act p{color:var(--ink-soft)}
+.meinung p b{color:var(--marker)}
+.hand{color:var(--blue)}
+.thanks{color:var(--ink)}.thanks span{color:var(--marker)}
+/* Steuerung, Spickzettel, Quellen */
+.dots a{background:#C9A774}.dots a.on{background:var(--marker);box-shadow:none}
+.pager span{color:var(--ink-soft)}
+.spick{background:#FFFDF8;color:var(--ink)}.spick .label{color:var(--marker)}.spick ul{color:var(--ink-soft)}
+.credits{color:var(--ink-soft);border-top:4px solid var(--blue);background:rgba(255,253,248,.7);border-radius:14px 14px 0 0;padding-inline:22px}
+.q-title{color:var(--ink)}.q-grid h4{color:var(--blue)}.credits a{color:var(--marker-2)}
+
+/* ===== Kein Kleingedrucktes: Nebensachen weg, Wichtiges in normaler Größe ===== */
+.from,.face .tap,.face .ref,.vote small,.theme small,.theme .t-no,.links,#pageNo,.timer,.spick-btn kbd,.v-row:first-of-type .v-lab,.verdict-in>.v-lab{display:none!important}
+.v-row.faith .v-lab{font-size:17px!important}
+.v-what{font-size:28px!important}
+.face.back p.now{font-size:16px!important}
+.v-lab{font-size:15px!important;letter-spacing:.06em!important}
+.v-ref,.v-ref b{font-size:18px!important;color:var(--ink)!important}
+.hand{font-size:16px!important;letter-spacing:.06em!important}
+.q-note{font-size:15px!important}
+.theme b{font-size:22px}
+.t-who{font-size:15px}
+.face h3{font-size:24px}
+
+/* ===== Weniger Farben: Holz, Weiß, dunkle Schrift, nur Rot als Akzent ===== */
+:root{--blue:#5A4330;--yellow:var(--marker)}
+#f2::before,#f3::before,#f4::before{border-top-color:var(--marker)!important}
+.slide::after{display:none}
+.slide-no{background:var(--ink)!important;box-shadow:0 3px 0 #000!important}
+.progress{background:var(--marker)!important}
+.face.back{background:linear-gradient(180deg,#FFFFFF,#FFF4E2)!important}
+.face.back p{color:var(--ink)!important}.face.back p b{color:var(--marker)!important}
+.face.back p.now{color:var(--ink-soft)!important;border-top-color:var(--line)!important}.face.back p.now b{color:var(--ink)!important}
+.test-bar button[aria-pressed="true"]{background:linear-gradient(180deg,#F6EBDA,#EBDCC4)!important}
+.rule{background:#FFFDF8!important}
+.vote button em,.vote button.ja em,.vote button.nein em{color:var(--ink)!important}
+.vote button.ja .bar,.vote button.nein .bar{background:rgba(216,57,43,.12)!important}
+.v-row.faith p b,.hand,.q-grid h4,.v-row.faith .v-lab{color:var(--marker)!important}
+.credits{border-top-color:var(--marker)!important}
+
+/* ===== Basketball auf der Startfolie ===== */
+#court{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+.hero .slide-in{z-index:1}
+.score{position:absolute;z-index:3;top:22px;right:22px;display:flex;align-items:center;gap:12px;background:#1B1B1B;color:#fff;border-radius:12px;padding:8px 14px 8px 12px;box-shadow:0 4px 0 #000,0 10px 20px -6px rgba(0,0,0,.5);font-family:var(--head);font-weight:700;font-size:18px}
+.score b{font-family:ui-monospace,Consolas,monospace;font-size:30px;color:#FF5A3C;text-shadow:0 0 10px rgba(255,90,60,.7);min-width:2ch;text-align:right;background:#000;border-radius:6px;padding:0 8px}
+.score.hit{animation:scorePop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes scorePop{40%{transform:scale(1.15)}}
+.throw-hint{position:absolute;z-index:3;font-family:var(--head);font-weight:700;font-size:20px;color:var(--ink);background:#fff;padding:8px 14px;border-radius:999px;box-shadow:var(--raise);pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.throw-hint.off{opacity:0}
+.plus1{position:absolute;z-index:4;font-family:var(--head);font-weight:800;font-size:44px;color:var(--marker);text-shadow:0 3px 0 #fff;pointer-events:none;animation:plus 1s ease-out forwards}
+@keyframes plus{from{opacity:0;transform:translate(-50%,0) scale(.6)}20%{opacity:1;transform:translate(-50%,-20px) scale(1.1)}to{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+
+/* ===== Handy und iPad ===== */
+@media(max-width:699px){
+  .hero{padding-bottom:330px!important}
+  .score{top:auto;bottom:24px;left:16px;right:auto;font-size:15px;padding:6px 10px}
+  .score b{font-size:24px}
+  .throw-hint{font-size:16px}
+  .slide{padding-bottom:110px}
+  .spick-btn{font-size:0!important;padding:10px 12px!important}
+  .spick-btn::before{content:"📝";font-size:18px}
+  .pager button{width:44px;height:44px}
+}
+@media(min-width:700px) and (max-width:1100px){
+  .slide{padding-bottom:100px}
+  .test-bar{grid-template-columns:repeat(5,1fr)!important}
+  .test-bar button{font-size:13px}
+}
+@media(max-width:999px){
+  .hero{padding-bottom:410px!important}
+  .score{top:auto!important;bottom:262px!important;left:16px!important;right:auto!important}
+}
+@media(min-width:700px) and (max-width:999px){.themes{grid-template-columns:repeat(3,1fr)!important}.theme b{font-size:18px!important}}
+</style>
+<script src="header.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="Folien">
+  <div class="nav-in">
+    <a class="brand" href="#f1">SPORT IN DER <span>ZUKUNFT</span></a>
+    <div class="links" id="links">
+      <a href="#f2"><b>2</b>Sportarten</a>
+      <a href="#f3"><b>3</b>Technik</a>
+      <a href="#f4"><b>4</b>Fazit</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<!-- ============ Folie 1 ============ -->
+<section class="slide hero" id="f1">
+  <canvas id="bahn" aria-hidden="true"></canvas>
+  <canvas id="court" aria-hidden="true"></canvas>
+  <div class="score" id="score">🏀 Körbe <b id="scoreN">0</b></div>
+  <div class="throw-hint" id="hint">Wirf den Ball in den Korb!</div>
+  <div class="slide-in">
+    <div class="slide-meta"><p class="from">Religionsprojekt · Klasse 10</p><span class="who"><i>L</i>Leticia</span></div>
+    <h1 class="q1"><span class="w" style="--i:0">Wie</span> <span class="w" style="--i:1">sieht</span> <span class="w" style="--i:2">Sport</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">der</span><br><span class="w hl" style="--i:5">Zukunft</span> <span class="w" style="--i:6">aus?</span></h1>
+    <p class="ask">Roboter, die Fußball spielen. Eine KI als Schiedsrichter. Wettkämpfe mit VR-Brille. <b>So könnte Sport in 20 oder 30 Jahren aussehen.</b> Das sind unsere Themen:</p>
+    <div class="themes">
+      <a class="theme" href="#f2"><span class="t-ic">🚁</span><span class="t-no">Folie 2</span><b>Sportarten der Zukunft</b><small>Roboter-Fußball, VR-Wettkämpfe, Drohnen-Rennen …</small><span class="t-who"><i>F</i>Fjodor</span></a>
+      <a class="theme" href="#f3"><span class="t-ic">⚖️</span><span class="t-no">Folie 3</span><b>Technik der Zukunft: fair oder unfair?</b><small>KI-Schiedsrichter, Super-Prothesen, Sensoren …</small><span class="t-who"><i>A</i>Alessandra</span></a>
+      <a class="theme" href="#f4"><span class="t-ic">🏁</span><span class="t-no">Folie 4</span><b>Unser Fazit</b><small>Chancen, Gefahren und was bleibt</small><span class="t-who"><i>L</i>Leticia</span></a>
+    </div>
+    <div class="vote" data-poll>
+      <p class="vote-q">Was machst du lieber?</p>
+      <div class="vote-row">
+        <button class="ja"><span class="bar"></span><span>⚽ Echter Sport</span><em>0</em></button>
+        <button class="nein"><span class="bar"></span><span>🎮 E-Sport</span><em>0</em></button>
+      </div>
+      <small>Für jede Hand, die oben ist, einmal tippen.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Folie 2 ============ -->
+<section class="slide" id="f2">
+  <div class="slide-in">
+    <div class="slide-head reveal">
+      <div class="slide-meta"><span class="slide-no">2<small>/4</small></span><span class="who"><i>F</i>Fjodor</span></div>
+      <h2>Sportarten der <span class="mark">Zukunft</span></h2>
+      <p class="kurz"><b>Kurz gesagt:</b>So könnte Sport in 20 oder 30 Jahren aussehen. Dreht die Karten um: Hinten steht, was heute schon der Anfang ist.</p>
+    </div>
+    <div class="flips six">
+      <button class="flip reveal" style="--d:0" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><span class="ref">Vielleicht im Jahr 2050</span><span class="big-ic">🤖</span><h3>Roboter gegen Fußball-Weltmeister</h3><span class="tap">umdrehen ↻</span></div>
+        <div class="face back"><p><b>Zukunft:</b> Eine Roboter-Mannschaft spielt gegen die echten Weltmeister.</p><p class="now"><b>Heute schon:</b> Beim RoboCup 2026 spielten zum ersten Mal zwei Roboter-Teams 11 gegen 11. Ziel: bis 2050 die Weltmeister schlagen.</p></div></div></button>
+      <button class="flip reveal" style="--d:1" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><span class="ref">Sport von zu Hause</span><span class="big-ic">🥽</span><h3>Wettkämpfe mit VR-Brille</h3><span class="tap">umdrehen ↻</span></div>
+        <div class="face back"><p><b>Zukunft:</b> Du läufst oder boxt zu Hause mit VR-Brille gegen Menschen auf der ganzen Welt.</p><p class="now"><b>Heute schon:</b> Es gibt Fitness-Spiele mit VR-Brille, bei denen man richtig ins Schwitzen kommt.</p></div></div></button>
+      <button class="flip reveal" style="--d:2" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><span class="ref">Mensch + Maschine</span><span class="big-ic">🦾</span><h3>Sport mit Roboter-Anzug</h3><span class="tap">umdrehen ↻</span></div>
+        <div class="face back"><p><b>Zukunft:</b> Mit Roboter-Anzügen (Exoskeletten) laufen und springen Menschen, die heute im Rollstuhl sitzen.</p><p class="now"><b>Heute schon:</b> Beim Cybathlon 2024 traten 67 Teams mit Prothesen und Exoskeletten an.</p></div></div></button>
+      <button class="flip reveal" style="--d:3" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><span class="ref">Neue Sportart bei Olympia?</span><span class="big-ic">🚁</span><h3>Drohnen-Rennen im Stadion</h3><span class="tap">umdrehen ↻</span></div>
+        <div class="face back"><p><b>Zukunft:</b> Drohnen-Rennen in großen Stadien, vielleicht sogar bei Olympia.</p><p class="now"><b>Heute schon:</b> Piloten fliegen Drohnen mit Video-Brille über 100 km/h schnell durch Parcours.</p></div></div></button>
+      <button class="flip reveal" style="--d:4" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><span class="ref">Olympia am Bildschirm?</span><span class="big-ic">🎮</span><h3>E-Sport bei Olympia</h3><span class="tap">umdrehen ↻</span></div>
+        <div class="face back"><p><b>Zukunft:</b> Computerspiele könnten eines Tages olympisch werden.</p><p class="now"><b>Heute schon:</b> Bei den Asienspielen 2026 gibt es Medaillen für E-Sport. Olympische E-Sport-Spiele waren geplant, sind aber erst mal gestoppt.</p></div></div></button>
+      <button class="flip reveal" style="--d:5" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><span class="ref">Wegen dem Klimawandel</span><span class="big-ic">⛷️</span><h3>Skifahren nur noch in der Halle?</h3><span class="tap">umdrehen ↻</span></div>
+        <div class="face back"><p><b>Zukunft:</b> Weil es weniger schneit, gibt es immer weniger Orte für Wintersport. Vielleicht fährt man bald vor allem in Hallen Ski.</p><p class="now"><b>Heute schon:</b> Bei Olympia 2022 in Peking lag fast nur Kunstschnee.</p></div></div></button>
+    </div>
+    <p class="rule reveal"><b>Wichtig:</b> Niemand weiß genau, wie die Zukunft wird. Aber zu jeder Idee gibt es heute schon einen echten Anfang.</p>
+  </div>
+</section>
+
+<!-- ============ Folie 3 ============ -->
+<section class="slide" id="f3">
+  <div class="slide-in">
+    <div class="slide-head reveal">
+      <div class="slide-meta"><span class="slide-no">3<small>/4</small></span><span class="who"><i>A</i>Alessandra</span></div>
+      <h2>Technik der Zukunft: <span class="mark">fair oder unfair?</span></h2>
+      <p class="kurz"><b>Kurz gesagt:</b>So könnte Technik den Sport verändern. Wir haben geprüft: Wäre das fair? Grün heißt fair, Rot heißt unfair. Tippt eine an!</p>
+    </div>
+    <div class="test reveal">
+      <div class="test-bar" id="testBar"></div>
+      <div class="verdict sheet">
+        <div class="light" id="light"><i class="lg"></i><i class="ly"></i><i class="lr"></i><span id="lightTxt"></span></div>
+        <div id="vOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Folie 4 ============ -->
+<section class="slide" id="f4">
+  <div class="slide-in">
+    <div class="slide-head reveal">
+      <div class="slide-meta"><span class="slide-no">4<small>/4</small></span><span class="who"><i>L</i>Leticia</span></div>
+      <h2>Unser <span class="mark">Fazit</span></h2>
+      <p class="kurz"><b>Kurz gesagt:</b>Technik macht Sport besser, wenn sie hilft und für alle gleich ist. Wenn nur die Technik gewinnt, nicht.</p>
+    </div>
+    <div class="acts">
+      <div class="act sheet reveal" style="--d:0"><div class="pair">👍 <span>Chancen</span></div><p>Weniger Fehler beim Schiedsrichter. Weniger Verletzungen durch Sensoren. Menschen mit Behinderung können mitmachen.</p></div>
+      <div class="act sheet reveal" style="--d:1"><div class="pair">👎 <span>Gefahren</span></div><p>Reiche Länder können sich bessere Technik kaufen. Dann gewinnt nicht der beste Sportler, sondern die beste Technik.</p></div>
+      <div class="act sheet reveal" style="--d:2"><div class="pair">🏃 <span>Was bleibt?</span></div><p>Am Ende zählt der Mensch: Training, Teamgeist und Fair Play. Das kann keine Technik ersetzen.</p></div>
+    </div>
+    <div class="end reveal">
+      <div class="meinung sheet">
+        <span class="hand">Unsere Meinung</span>
+        <p>Technik im Sport ist gut, <b>wenn sie dem Menschen hilft und für alle gleich ist</b>. Wenn am Ende nur noch die Technik gewinnt und nicht der Mensch, finden wir das falsch.</p>
+      </div>
+      <div class="vote" data-poll>
+        <p class="vote-q">Soll ein Läufer mit Prothese gegen Läufer ohne Prothese antreten dürfen?</p>
+        <div class="vote-row">
+          <button class="ja"><span class="bar"></span><span>Ja, das ist fair</span><em>0</em></button>
+          <button class="nein"><span class="bar"></span><span>Nein, unfair</span><em>0</em></button>
+        </div>
+      </div>
+    </div>
+    <p class="thanks reveal">Danke fürs Zuhören! <span>Habt ihr Fragen?</span></p>
+  </div>
+</section>
+
+<footer class="credits" id="quellen">
+<p class="zettel-link"><a href="lernzettel-sport.html" target="_blank" rel="noopener">📄 Lernzettel für Leticia, Fjodor und Alessandra öffnen</a></p>
+  <h3 class="q-title">Quellen: Hier haben wir unsere Infos her</h3>
+  <div class="q-grid">
+    <div><h4>Folie 2 · Sportarten der Zukunft</h4><ul>
+      <li>Roboter-Fußball, Ziel 2050: <a href="https://www.digit.in/features/general/robocup-wants-to-beat-fifa-world-cup-champions-by-2050-heres-why.html" target="_blank" rel="noopener">Digit: RoboCup will die Weltmeister bis 2050 schlagen</a></li>
+      <li>Erstes 11-gegen-11-Spiel 2026: <a href="https://robocup.org/news/192" target="_blank" rel="noopener">RoboCup.org: Robots made history in Incheon</a></li>
+      <li>Roboter-Anzüge und Prothesen: <a href="https://en.wikipedia.org/wiki/Cybathlon" target="_blank" rel="noopener">Wikipedia: Cybathlon</a> · <a href="https://rosenfluh.ch/arsmedici-2024-23/eth-zuerich-cybathlon-2024-von-der-schweiz-in-die-welt" target="_blank" rel="noopener">ETH Zürich: Cybathlon 2024</a></li>
+      <li>Drohnen-Rennen: <a href="https://www.space.com/drone-racing-explained" target="_blank" rel="noopener">Space.com: Drone racing explained</a></li>
+      <li>E-Sport: <a href="https://www.olympics.com/ioc/news/ioc-statement-on-the-olympic-esports-games" target="_blank" rel="noopener">IOC zu den Olympic Esports Games</a> · <a href="https://respawn.outlookindia.com/esports/esports-news/new-ioc-president-kirsty-coventry-halts-olympic-esports-push" target="_blank" rel="noopener">Respawn: IOC stoppt E-Sport-Pläne</a></li>
+      <li>Kunstschnee in Peking 2022: <a href="https://olympics.com/ioc/news/snow-climate-change-and-the-olympic-winter-games" target="_blank" rel="noopener">IOC: Snow, climate change and the Olympic Winter Games</a> · <a href="https://www.npr.org/2022/02/07/1078735278/beijing-olympics-fake-snow-ski-snowboard" target="_blank" rel="noopener">NPR: How Beijing made the snow</a></li>
+    </ul></div>
+    <div><h4>Folie 3 · Technik der Zukunft</h4><ul>
+      <li>Computer erkennt Abseits, Ball mit Sensor (WM 2022): <a href="https://inside.fifa.com/en/innovation/world-cup-2022/semi-automated-offside-technology" target="_blank" rel="noopener">FIFA: Semi-automated offside technology</a></li>
+      <li>Markus Rehm und Olympia: <a href="https://www.nau.ch/sport/andere/prothesen-weitspringer-rehm-darf-nicht-bei-olympia-starten-65970265" target="_blank" rel="noopener">nau.ch: Prothesen-Weitspringer Rehm darf nicht bei Olympia starten</a></li>
+      <li>Regeln für Laufschuhe (2020): <a href="https://www.npr.org/2020/01/31/801580146/amid-nike-controversy-tracks-governing-body-sets-new-rules-for-shoes" target="_blank" rel="noopener">NPR: New rules for shoes</a></li>
+      <li>Verbot der Hightech-Schwimmanzüge (2010): <a href="https://abcnews.go.com/Politics/full-body-swimsuit-now-banned-professional-swimmers/story?id=9437780" target="_blank" rel="noopener">ABC News: Full body swimsuit now banned</a></li>
+    </ul></div>
+  </div>
+  <p class="q-note">Alles, was mit „Zukunft“, „könnte“ oder „vielleicht“ beschrieben ist, sind unsere Vermutungen. GPS-Westen im Profi-Training und Fitness-Spiele mit VR-Brille sind Allgemeinwissen. Stand der Informationen: Dezember 2026.</p>
+  <p><a href="impressum.html">Impressum</a></p>
+</footer>
+
+<nav class="dots" id="dots" aria-label="Folie wählen"><a href="#f1" title="Start">1</a><a href="#f2" title="Sportarten der Zukunft">2</a><a href="#f3" title="Technik">3</a><a href="#f4" title="Fazit">4</a></nav>
+<div class="pager"><span class="timer" id="timer" title="Vortragszeit, Klick setzt zurück">⏱ 00:00</span><button id="prevS" aria-label="Vorherige Folie">←</button><span id="pageNo">1 / 4</span><button id="nextS" aria-label="Nächste Folie">→</button></div>
+<button class="spick-btn" id="spickBtn" aria-expanded="false">Spickzettel <kbd>S</kbd></button>
+<div class="spick" id="spick" hidden><span class="label" id="spickNum"></span><h4 id="spickTitle"></h4><ul id="spickList"></ul></div>
+
+<script>
+// ---------- Spickzettel: was ich zu jeder Folie sage ----------
+const SPICK=[
+ ["Start · Leticia","Wie sieht Sport in der Zukunft aus?",["Begrüßen, Frage stellen: Wie sieht Sport in der Zukunft aus?","Beispiele nennen: Roboter, KI-Schiedsrichter, VR-Brille","Unsere 3 Themen und wer sie vorstellt zeigen","Abstimmen: Echter Sport oder E-Sport?","Übergabe an Fjodor"]],
+ ["Folie 2 · Fjodor","Sportarten der Zukunft",["So könnte Sport in 20–30 Jahren aussehen","Vorne die Zukunftsidee, hinten der echte Anfang von heute","Roboter gegen Weltmeister: 2026 erstes 11-gegen-11, Ziel 2050","VR-Wettkämpfe von zu Hause","Roboter-Anzüge für Menschen im Rollstuhl","Drohnen-Rennen, E-Sport bei Olympia?","Klimawandel: Skifahren nur noch in der Halle?","Übergabe an Alessandra"]],
+ ["Folie 3 · Alessandra","Technik der Zukunft: fair oder unfair?",["Ampel erklären: grün fair, rot unfair","Klasse eine Idee antippen lassen","Vorlesen: So könnte es werden, dann der Anfang von heute","Ist das fair? Frage an die Klasse stellen","Übergabe an Leticia"]],
+ ["Folie 4 · Leticia","Unser Fazit",["Chancen, Gefahren, was bleibt","Unsere Meinung vorlesen","Abstimmung Prothese","Danke sagen, Fragen beantworten"]]
+];
+
+// ---------- Technik der Zukunft: fair oder unfair? (mit echtem Anfang von heute) ----------
+const TECH=[
+ {i:"🤖",n:"KI-Schiedsrichter",what:"Eine KI pfeift das ganze Spiel. Kein Mensch entscheidet mehr.",
+  real:"Seit der WM 2018 gibt es den <b>Video-Schiedsrichter</b>. Bei der WM 2022 erkannte ein Computer <b>Abseits fast automatisch</b>.",
+  l:"y",lt:"kommt drauf an",faith:"<b>Weniger Fehler</b> wäre gerecht. Aber Diskussionen gehören zum Fußball dazu. Und: <b>Wer kontrolliert die KI?</b>",ref:"Frage an euch: Würdet ihr einer KI als Schiedsrichter vertrauen?"},
+ {i:"🦿",n:"Super-Prothesen",what:"Prothesen, die besser sind als echte Beine",
+  real:"Der Weitspringer <b>Markus Rehm</b> springt mit Prothese so weit, dass er nicht zu Olympia durfte. Man vermutete einen Vorteil.",
+  l:"y",lt:"kommt drauf an",faith:"Toll für Menschen mit Behinderung. Aber wenn die Prothese <b>mehr kann als ein Bein</b>, braucht es vielleicht <b>eigene Wettkämpfe</b>.",ref:"Frage an euch: Ab wann ist eine Prothese ein Vorteil?"},
+ {i:"📡",n:"Sensoren überall",what:"Kleidung misst live Puls, Müdigkeit und Verletzungsgefahr",
+  real:"Profis tragen schon heute im Training <b>GPS-Westen</b>, die Tempo und Laufweg messen.",
+  l:"g",lt:"meistens fair",faith:"Das kann <b>Verletzungen verhindern</b>, und alle können es nutzen. Aber: <b>Wer bekommt die ganzen Daten?</b>",ref:"Frage an euch: Würdet ihr eure Daten teilen?"},
+ {i:"👟",n:"Super-Ausrüstung",what:"Schuhe und Anzüge, die immer schneller machen",
+  real:"Laufschuhe mit <b>Carbon-Platte</b> haben seit 2020 Regeln. <b>Hightech-Schwimmanzüge</b> sind seit 2010 verboten, weil zu viele Weltrekorde fielen.",
+  l:"r",lt:"oft unfair",faith:"Wenn sich nur <b>reiche Sportler</b> die beste Ausrüstung leisten können, gewinnt nicht der Beste, sondern <b>der Reichste</b>.",ref:"Frage an euch: Wer soll gewinnen, der Sportler oder sein Schuh?"},
+ {i:"🥽",n:"VR-Wettkämpfe",what:"Wettkämpfe von zu Hause gegen die ganze Welt",
+  real:"Es gibt schon <b>Fitness-Spiele mit VR-Brille</b> und E-Sport-Turniere mit Millionen Zuschauern.",
+  l:"g",lt:"fair",faith:"<b>Jeder kann mitmachen</b>, egal wo er wohnt. Aber man trifft sich nicht mehr echt, und <b>Teamgeist</b> fühlt sich anders an.",ref:"Frage an euch: Ist das noch richtiger Sport?"}
+];
+const bar=document.getElementById("testBar"),light=document.getElementById("light"),vOut=document.getElementById("vOut");
+TECH.forEach((t,k)=>{const b=document.createElement("button");b.innerHTML=`<i>${t.i}</i>${t.n}`;b.setAttribute("aria-pressed",k==0);b.onclick=()=>pick(k);bar.appendChild(b)});
+function pick(k){const t=TECH[k];[...bar.children].forEach((b,j)=>b.setAttribute("aria-pressed",j==k));
+  light.className="light "+t.l;document.getElementById("lightTxt").textContent=t.lt;
+  vOut.innerHTML=`<div class="verdict-in"><span class="v-lab" style="color:var(--marker)">🔮 So könnte es werden</span><p class="v-what">${t.what}</p><div class="v-row"><span class="v-lab">📍 Heute schon der Anfang</span><p>${t.real}</p></div><div class="v-row faith"><span class="v-lab">⚖️ Ist das fair?</span><p>${t.faith}</p></div><p class="v-ref"><b>💬 ${t.ref}</b></p></div>`}
+pick(0);
+
+// ---------- Karten umdrehen ----------
+document.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.setAttribute("aria-pressed",f.getAttribute("aria-pressed")!="true"));
+
+// ---------- Abstimmungen ----------
+document.querySelectorAll("[data-poll]").forEach(v=>{const c={ja:0,nein:0};
+  const draw=()=>{const s=c.ja+c.nein||1;["ja","nein"].forEach(k=>{const b=v.querySelector("."+k);b.querySelector("em").textContent=c[k];b.querySelector(".bar").style.width=c[k]/s*100+"%"})};
+  ["ja","nein"].forEach(k=>v.querySelector("."+k).onclick=()=>{c[k]++;draw()})});
+
+// ---------- Folien: Fortschritt, Punkte, Weiter/Zurück, Tasten ----------
+const slides=[...document.querySelectorAll(".slide")];let cur=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll(".reveal").forEach(r=>r.classList.add("seen"))}),{threshold:.2});
+slides.forEach(s=>io.observe(s));
+function setCur(){const y=scrollY+innerHeight*.4;let k=0;slides.forEach((s,j)=>{if(s.offsetTop<=y)k=j});cur=k;
+  document.getElementById("pageNo").textContent=(k+1)+" / "+slides.length;
+  document.querySelectorAll("#dots a").forEach((a,j)=>a.classList.toggle("on",j==k));
+  document.querySelectorAll("#links a").forEach((a,j)=>a.classList.toggle("on",j+1==k));
+  const max=document.documentElement.scrollHeight-innerHeight;document.getElementById("progress").style.setProperty("--p",max>0?scrollY/max:0);
+  if(!document.getElementById("spick").hidden)fillSpick()}
+addEventListener("scroll",setCur,{passive:true});addEventListener("resize",setCur);
+function goTo(k){k=Math.max(0,Math.min(slides.length-1,k));slides[k].scrollIntoView({behavior:"smooth"});startTimer()}
+document.getElementById("prevS").onclick=()=>goTo(cur-1);document.getElementById("nextS").onclick=()=>goTo(cur+1);
+addEventListener("keydown",e=>{
+  if(["ArrowRight","ArrowDown","PageDown"].includes(e.key)){e.preventDefault();goTo(cur+1)}
+  if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){e.preventDefault();goTo(cur-1)}
+  if(e.key.toLowerCase()=="s")toggleSpick();if(e.key.toLowerCase()=="f")document.documentElement.requestFullscreen?.()});
+
+// ---------- Spickzettel ----------
+const sp=document.getElementById("spick"),spb=document.getElementById("spickBtn");
+function fillSpick(){const s=SPICK[cur];document.getElementById("spickNum").textContent=s[0];document.getElementById("spickTitle").textContent=s[1];document.getElementById("spickList").innerHTML=s[2].map(x=>`<li>${x}</li>`).join("")}
+function toggleSpick(){sp.hidden=!sp.hidden;spb.setAttribute("aria-expanded",!sp.hidden);if(!sp.hidden)fillSpick()}
+spb.onclick=toggleSpick;
+
+// ---------- Vortragszeit ----------
+let t0=null,tk=null;const tm=document.getElementById("timer");
+function startTimer(){if(t0)return;t0=Date.now();tk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);tm.textContent="⏱ "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500)}
+tm.onclick=()=>{clearInterval(tk);t0=null;tm.textContent="⏱ 00:00"};
+
+// ---------- Folie 1: Laufbahn im Hintergrund, Lichter laufen ihre Bahnen ----------
+const cv=document.getElementById("bahn"),cx=cv.getContext("2d");let W,H;const runners=[];
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function lane(j,t){const n=8,top=H*.18,bot=H*1.05,x0=W*.5+(j-n/2+.5)*W*.02,x1=W*.5+(j-n/2+.5)*W*.16;return[x0+(x1-x0)*t,top+(bot-top)*t*t]}
+function draw(){cx.clearRect(0,0,W,H);cx.lineWidth=1.2;
+  for(let j=0;j<=8;j++){cx.strokeStyle="rgba(255,255,255,.07)";cx.beginPath();for(let t=0;t<=1.001;t+=.05){const p=lane(j-.5,t);t?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}cx.stroke()}
+  runners.forEach(r=>{r.t+=r.v;if(r.t>1.15){r.t=-.1;r.v=.0015+Math.random()*.003}
+    for(let k=0;k<14;k++){const t=r.t-k*.008;if(t<0||t>1)continue;const p=lane(r.j,t),s=(1+t*5)*(1-k/14);cx.fillStyle=`rgba(${r.c},${(1-k/14)*.8})`;cx.beginPath();cx.arc(p[0],p[1],s,0,7);cx.fill()}});
+  requestAnimationFrame(draw)}
+size();addEventListener("resize",size);
+for(let j=0;j<8;j++)runners.push({j,t:Math.random(),v:.0015+Math.random()*.003,c:j%3?"185,163,247":"232,196,106"});
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw();
+
+// ---------- Infoboxen als 3D-Tasten ----------
+document.querySelectorAll(".flip,.act,.meinung,.verdict,.rule,.theme").forEach(el=>{el.classList.add("key");if(!el.classList.contains("flip"))el.classList.add("sheet")});
+document.querySelectorAll(".vote button,.plan a,.test-bar button").forEach(el=>el.classList.add("key","capb"));
+const maxTilt=6;
+addEventListener("pointermove",e=>{const k=e.target.closest(".key");document.querySelectorAll(".key.tilt").forEach(x=>{if(x!==k){x.classList.remove("tilt");x.style.setProperty("--rx","0deg");x.style.setProperty("--ry","0deg")}});
+  if(!k||e.pointerType!=="mouse")return;const r=k.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5,s=Math.min(1,320/r.width);
+  k.classList.add("tilt");k.style.setProperty("--rx",(-py*maxTilt*s)+"deg");k.style.setProperty("--ry",(px*maxTilt*s)+"deg")});
+addEventListener("pointerdown",e=>{const k=e.target.closest(".key");if(k){k.classList.add("pressed");if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}}});
+const unpress=()=>document.querySelectorAll(".key.pressed").forEach(k=>k.classList.remove("pressed"));
+addEventListener("pointerup",()=>setTimeout(unpress,90));addEventListener("pointercancel",unpress);
+
+// ---------- Knopfdruck hören: leiser Tasten-Klick (wird im Browser erzeugt, keine Datei nötig) ----------
+let ac=null;
+function klick(hoch){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+  o.type="triangle";o.frequency.setValueAtTime(hoch?1900:950,t);o.frequency.exponentialRampToValueAtTime(hoch?700:300,t+.05);
+  f.type="lowpass";f.frequency.value=hoch?4000:2200;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(hoch?.16:.11,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
+  o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.08)}catch(_){}}
+addEventListener("pointerdown",e=>{if(e.target.closest(".key,.pager button,.spick-btn"))klick(true)});
+addEventListener("pointerup",e=>{if(e.target.closest(".key,.pager button,.spick-btn"))klick(false)});
+addEventListener("pointerdown",e=>{if(e.target.closest(".key")&&navigator.vibrate)try{navigator.vibrate([8,30,6])}catch(_){}});
+
+// ================= Basketball mit Physik (Startfolie) =================
+(()=>{
+const hero=document.getElementById("f1"),cv=document.getElementById("court"),cx=cv.getContext("2d");
+const hint=document.getElementById("hint"),scoreEl=document.getElementById("score"),scoreN=document.getElementById("scoreN");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,R=34,floor=0,score=0,touched=false,lastT=0,idle=0;
+const ball={x:0,y:-1,vx:-160,vy:-300,a:0,w:-2};
+const hoop={x:0,y:0,half:0,bb:0,net:0};
+function size(){const r=hero.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  R=Math.max(22,Math.min(40,W*.026));floor=H-34;
+  const small=W<1000;hoop.small=small;hoop.x=small?W-R*1.45-46:W*.83;hoop.y=small?H-30-R*7.2:H*.3;hoop.half=R*1.45;hoop.bb=hoop.x+hoop.half+10;
+  if(!touched&&ball.y<0){ball.x=small?W*.7:W*.62;ball.y=H*.35}
+  hint.style.left=(hoop.x-hoop.half-20)+"px";hint.style.top=(hoop.y+R*3.6)+"px";hint.style.transform="translateX(-100%)";
+  if(small){hint.style.left="16px";hint.style.top=(H-30-R*9.5)+"px";hint.style.transform="none"}}
+size();addEventListener("resize",size);
+
+// ---- Töne (im Browser erzeugt) ----
+let ac=null;const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(_){}return ac};
+function thud(v){const a=audio();if(!a||v<120)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);
+  g.gain.setValueAtTime(Math.min(.5,v/2400),t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.18)}
+function clank(){const a=audio();if(!a)return;const t=a.currentTime;[620,930,1410].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.08/(i+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.36)})}
+function swish(){const a=audio();if(!a)return;const t=a.currentTime,n=a.sampleRate*.45,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;f.type="bandpass";f.frequency.value=2600;f.Q.value=.8;g.gain.value=.5;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t)}
+
+// ---- Greifen und Werfen ----
+let grab=null,trail=[];
+const hit=(px,py)=>Math.hypot(px-ball.x,py-ball.y)<R*1.5;
+function local(e){const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+addEventListener("pointerdown",e=>{if(!hero.contains(e.target)&&e.target!==document.documentElement)return;const[px,py]=local(e);if(!hit(px,py))return;
+  e.preventDefault();grab={id:e.pointerId,dx:ball.x-px,dy:ball.y-py};trail=[[px,py,performance.now()]];touched=true;hint.classList.add("off");audio();document.body.style.cursor="grabbing"},{passive:false});
+hero.addEventListener("touchstart",e=>{const t=e.touches[0],r=hero.getBoundingClientRect();if(hit(t.clientX-r.left,t.clientY-r.top))e.preventDefault()},{passive:false});
+addEventListener("pointermove",e=>{const[px,py]=local(e);
+  if(!grab){const over=hero.contains(e.target)&&hit(px,py);if(over!==hero._over){hero._over=over;document.body.style.cursor=over?"grab":""}return}
+  ball.x=px+grab.dx;ball.y=Math.min(py+grab.dy,floor-R);ball.vx=ball.vy=0;trail.push([px,py,performance.now()]);if(trail.length>6)trail.shift()});
+const release=()=>{if(!grab)return;const a=trail[0],b=trail[trail.length-1],dt=Math.max(16,b[2]-a[2])/1000;
+  ball.vx=Math.max(-3200,Math.min(3200,(b[0]-a[0])/dt));ball.vy=Math.max(-3400,Math.min(3000,(b[1]-a[1])/dt));ball.w=ball.vx/R*.6;grab=null;document.body.style.cursor=""};
+addEventListener("pointerup",release);addEventListener("pointercancel",release);
+
+// ---- Physik ----
+const G=2300;let scoredThis=false;
+function rimHit(px,py){const dx=ball.x-px,dy=ball.y-py,d=Math.hypot(dx,dy),m=R+4;if(d<m&&d>0){const nx=dx/d,ny=dy/d;ball.x=px+nx*m;ball.y=py+ny*m;const vn=ball.vx*nx+ball.vy*ny;if(vn<0){ball.vx-=1.55*vn*nx;ball.vy-=1.55*vn*ny;ball.w+=vn*.002;if(-vn>200)clank()}}}
+function step(dt){if(grab)return;
+  const py=ball.y;ball.vy+=G*dt;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.a+=ball.w*dt;
+  // Boden
+  if(ball.y>floor-R){ball.y=floor-R;if(ball.vy>0){thud(ball.vy);ball.vy=-ball.vy*.72;if(Math.abs(ball.vy)<90)ball.vy=0}ball.vx*=.985;ball.w=ball.vx/R}
+  // Wände
+  if(ball.x<R){ball.x=R;ball.vx=Math.abs(ball.vx)*.6;thud(Math.abs(ball.vx))}
+  if(ball.x>W-R){ball.x=W-R;ball.vx=-Math.abs(ball.vx)*.6;thud(Math.abs(ball.vx))}
+  // Brett
+  const bbTop=hoop.y-R*3.2,bbBot=hoop.y+R*.6;
+  if(ball.y>bbTop&&ball.y<bbBot&&ball.x+R>hoop.bb&&ball.x<hoop.bb+12){ball.x=hoop.bb-R;if(ball.vx>0){ball.vx=-ball.vx*.62;clank()}}
+  // Ring
+  rimHit(hoop.x-hoop.half,hoop.y);rimHit(hoop.x+hoop.half,hoop.y);
+  // Korb!
+  if(py<hoop.y&&ball.y>=hoop.y&&ball.vy>0&&ball.x>hoop.x-hoop.half+R*.35&&ball.x<hoop.x+hoop.half-R*.35){if(!scoredThis){scoredThis=true;scored()}}
+  if(ball.y<hoop.y-R*2)scoredThis=false;
+  // im Netz bremsen
+  if(ball.y>hoop.y&&ball.y<hoop.y+R*2.4&&Math.abs(ball.x-hoop.x)<hoop.half){ball.vx*=.9;ball.x+=(hoop.x-ball.x)*.15}
+  // von allein dribbeln, solange keiner wirft
+  if(!touched&&!reduce&&ball.vy===0&&ball.y>=floor-R-1){idle+=dt;if(idle>.15){ball.vy=-1050;ball.vx=(W*.62-ball.x)*1.5;idle=0}}
+}
+function scored(){score++;scoreN.textContent=score;scoreEl.classList.remove("hit");void scoreEl.offsetWidth;scoreEl.classList.add("hit");hoop.net=1;swish();
+  const p=document.createElement("div");p.className="plus1";p.textContent="+1";p.style.left=hoop.x+"px";p.style.top=(hoop.y-R*2.4)+"px";hero.appendChild(p);setTimeout(()=>p.remove(),1000);
+  if(navigator.vibrate)try{navigator.vibrate([20,40,20])}catch(_){}}
+
+// ---- Zeichnen ----
+function drawHoop(front){const x=hoop.x,y=hoop.y,h=hoop.half;
+  if(!front){ // Brett + Stange
+    cx.fillStyle="#9AA0A6";cx.fillRect(hoop.bb+12,y-R*1.2,Math.max(6,R*.22),floor-y+R*1.2);
+    cx.fillStyle="rgba(255,255,255,.92)";cx.strokeStyle="#C9CED4";cx.lineWidth=3;const bw=10,top=y-R*3.2,ht=R*3.8;
+    cx.fillRect(hoop.bb,top,bw,ht);cx.strokeRect(hoop.bb,top,bw,ht);
+    cx.fillStyle="#fff";cx.strokeStyle="#B9BEC4";cx.lineWidth=3;const bx=hoop.bb-R*.2;cx.beginPath();cx.rect(bx-1,top,R*.2+11,ht);cx.stroke();
+    // Netz
+    const sway=Math.sin(performance.now()/90)*hoop.net*R*.35,dep=R*2.3+hoop.net*R*.6;hoop.net*=.96;
+    cx.strokeStyle="rgba(255,255,255,.95)";cx.lineWidth=2;
+    const top2=[],bot=[];for(let i=0;i<=6;i++){top2.push([x-h+2*h*i/6,y]);bot.push([x-h*.55+1.1*h*i/6+sway,y+dep])}
+    for(let i=0;i<=6;i++){cx.beginPath();cx.moveTo(...top2[i]);cx.lineTo(...bot[i]);cx.stroke()}
+    for(let k=1;k<=3;k++){cx.beginPath();for(let i=0;i<=6;i++){const t=k/4,px=top2[i][0]+(bot[i][0]-top2[i][0])*t,py=y+dep*t+(i%2?4:-4)*(k%2?1:-1);i?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}
+  }else{ // Ring vorne
+    cx.strokeStyle="#E0561F";cx.lineWidth=Math.max(4,R*.16);cx.lineCap="round";cx.beginPath();cx.moveTo(x-h,y);cx.lineTo(x+h,y);cx.lineTo(hoop.bb,y);cx.stroke()}}
+function drawBall(){const {x,y,a}=ball,h=Math.max(0,floor-(y+R));
+  cx.fillStyle=`rgba(60,35,10,${.28*Math.max(.15,1-h/H)})`;cx.beginPath();cx.ellipse(x,floor-2,R*(1.1-Math.min(.6,h/H)),R*.22,0,0,7);cx.fill();
+  const g=cx.createRadialGradient(x-R*.35,y-R*.4,R*.15,x,y,R);g.addColorStop(0,"#FFA24C");g.addColorStop(.6,"#E8701E");g.addColorStop(1,"#B24A12");
+  cx.fillStyle=g;cx.beginPath();cx.arc(x,y,R,0,7);cx.fill();
+  cx.save();cx.translate(x,y);cx.rotate(a);cx.strokeStyle="#3A1A08";cx.lineWidth=Math.max(1.6,R*.07);
+  cx.beginPath();cx.moveTo(-R,0);cx.lineTo(R,0);cx.stroke();cx.beginPath();cx.moveTo(0,-R);cx.lineTo(0,R);cx.stroke();
+  cx.beginPath();cx.arc(-R*1.15,0,R*.85,-.9,.9);cx.stroke();cx.beginPath();cx.arc(R*1.15,0,R*.85,Math.PI-.9,Math.PI+.9);cx.stroke();cx.restore();
+  cx.strokeStyle="rgba(0,0,0,.25)";cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,R,0,7);cx.stroke()}
+function frame(t){const dt=Math.min(.033,(t-(lastT||t))/1000);lastT=t;
+  const r=hero.getBoundingClientRect();floor=hoop.small?H-30:Math.max(hoop.y+R*5,Math.min(H-34,innerHeight-r.top-110));if(r.bottom>0&&r.top<innerHeight){for(let i=0;i<3;i++)step(dt/3);
+    cx.clearRect(0,0,W,H);drawHoop(false);const behind=ball.y>hoop.y-2&&Math.abs(ball.x-hoop.x)<hoop.half+R;if(!behind)drawBall();drawHoop(true);if(behind)drawBall()}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+setCur();
+</script>
+</body>
+</html>

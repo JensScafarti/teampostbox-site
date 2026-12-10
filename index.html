@@ -445,6 +445,7 @@ html, body { overflow-x: clip; }
 .credits a.btn { color: #2A1E05; }
 @media (max-width: 1000px) { .chart-wrap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { #zahlen { min-width: 0; } .chart-scroll { overflow-x: visible; } .chart { padding: 18px 14px 14px; } }
+/* Kein Lichtblitz und keine Spiegelung auf den Infoboxen */.sheet::after, .postit::after, .face::after, .ev::after { display: none !important; }.sheet, .postit, .face, .ev, .real, .paper { --glare: 0 !important; }.d4.on { --glare: 0 !important; }.face.back { background: linear-gradient(145deg, #3A3527, #2A271F) !important; }
 </style>
 
 <script src="header.js"></script>
